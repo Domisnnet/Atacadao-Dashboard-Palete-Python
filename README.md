@@ -55,7 +55,7 @@
     "https://atacadao-dashboard-palete-python-ft5rtb7gkgkra8nz2dd5ef.streamlit.app/"
     target="_blank" rel="noopener noreferrer" aria-label="Acessar o Dashboard de Paletes"
   >
-    <img src="/assets/images/botao.webp" height="70" alt="Acessar o Dashboard de Paletes" />
+    <img src="/assets/images/botao.webp" height="70" alt="Acessar o Dashboard de Paletes">
   </a>
 </div>
 
@@ -214,7 +214,7 @@ Este Projeto está Licenciado sob a:  &nbsp;![Licença MIT](https://img.shields.
   <img src=
     "/assets/images/DomisDev.png" 
     width="90" alt="Acessar perfil GitHub" 
-  />
+  >
 </a>
 
 
