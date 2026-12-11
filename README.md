@@ -207,11 +207,14 @@ Este Projeto está Licenciado sob a:  &nbsp;![Licença MIT](https://img.shields.
 
 <h4>Para conhecer os meus Projetos acesse o <code>Perfil Oficial</code> no <code>GitHub:</code></h4>
 
-<a href="https://github.com/Domisnnet" 
-  target="_blank" rel="noopener noreferrer" aria-label="Perfil Oficial"
->
-  <img src="/assets/images/DomisDev.png" width="90" alt="Acessar perfil GitHub">
-</a>
+<div aligh="left">
+  <a href=
+    "https://github.com/Domisnnet" target="_blank" rel="noopener noreferrer" 
+    aria-label="Perfil Oficial"
+  >
+    <img src="/assets/images/DomisDev.png" width="90" alt="Acessar perfil GitHub">
+  </a>
+</div>
 
 
 <p align="center">
