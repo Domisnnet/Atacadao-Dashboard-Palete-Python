@@ -159,6 +159,8 @@ Se algo não estiver funcionando como esperado, não hesite em abrir um chamado:
 
 Deseja analisar a lógica de processamento? Explore o Repositório Oficial:
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 [![Repositório](https://img.shields.io/badge/Repositório-Domisnnet%2FAtacadao--Dashboard--Palete--Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/Domisnnet/Atacadao-Dashboard-Palete-Python)
 
 ---
