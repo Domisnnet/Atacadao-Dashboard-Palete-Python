@@ -28,8 +28,8 @@
   --pi-text-muted: #71869F;
 
   /* 📐 BORDERS */
-  --pi-border: rgba(65, 139, 207, 0.25);
-  --pi-border-active: rgba(8, 125, 235, 0.65);
+  --pi-border: rgba(65, 139, 207, 0.3);
+  --pi-border-active: rgba(8, 125, 235, 0.6);
 
   /* ✨ EFFECTS */
   --pi-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
@@ -50,6 +50,7 @@ body,
 [data-testid="stAppViewContainer"] {
   background-color: var(--pi-bg-primary);
   color: var(--pi-text-primary);
+  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 [data-testid="stHeader"] { background: transparent; }
@@ -60,20 +61,14 @@ body,
 }
 
 [data-testid="stMainBlockContainer"] {
+  max-width: 100%;
   padding-top: 1.5rem;
   padding-bottom: 2rem;
-  max-width: 100%;
 }
 
 /* =========================
   ✍️ TYPOGRAPHY
 ========================= */
-html,
-body,
-[data-testid="stAppViewContainer"] {
-  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
 h1, h2, h3 {
   color: var(--pi-text-primary) !important;
   font-weight: 700 !important;
@@ -91,20 +86,71 @@ p, label, span { color: inherit; }
 }
 
 [data-testid="stSidebar"] > div:first-child { background: transparent; }
-[data-testid="stSidebarContent"] { padding: 1.2rem 0.9rem; }
+
+[data-testid="stSidebarContent"] { padding: 1rem 0.85rem; }
+
+[data-testid="stSidebar"] [data-testid="stRadio"] > div { gap: 5px; }
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--pi-radius-sm);
+  transition: all 0.2s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+  color: var(--pi-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+  background: linear-gradient(100deg, var(--pi-blue) 0%, #075BB4 100%);
+  border-color: var(--pi-blue-light);
+  box-shadow: var(--pi-glow-blue);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+  background-color: rgba(8, 125, 235, 0.12);
+  border-color: var(--pi-border-active);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] > label { display: none; }
+
+.pi-sidebar-section {
+  margin: 18px 0 12px;
+  color: var(--pi-text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
 
 /* =========================
   🎛️ STREAMLIT INPUTS
 ========================= */
 [data-baseweb="select"] > div,
-[data-baseweb="input"] > div { 
-  background-color: var(--pi-bg-surface); 
-  border-color: var(--pi-border); 
-  border-radius: var(--pi-radius-sm); 
+[data-baseweb="input"] > div {
+  background-color: var(--pi-bg-surface);
+  border-color: var(--pi-border);
+  border-radius: var(--pi-radius-sm);
 }
 
 [data-baseweb="popover"] { background-color: var(--pi-bg-card); }
+
 [data-testid="stMultiSelect"] span { color: var(--pi-text-primary); }
+
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] { margin-bottom: 12px; }
+
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] label { 
+  color: var(--pi-text-secondary); 
+  font-size: 12px; font-weight: 600; 
+}
+
 [data-testid="stCheckbox"] label { color: var(--pi-text-secondary); }
 
 /* =========================
@@ -193,33 +239,98 @@ p, label, span { color: inherit; }
   🏷️ SIDEBAR BRAND
 ========================= */
 .pi-sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 12px 4px 24px;
+  padding: 12px 4px 22px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--pi-border);
+  border-bottom: 2px solid var(--pi-border);
 }
 
 .pi-sidebar-logo {
-  color: var(--pi-orange);
-  font-size: 42px;
-  font-weight: 900;
-  line-height: 1;
-  text-shadow: var(--pi-glow-orange);
+  display: block;
+  width: 165px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
 }
 
 .pi-sidebar-title {
   color: var(--pi-text-primary);
-  font-size: 19px;
-  font-weight: 800;
-  margin-top: 12px;
-  letter-spacing: 0.5px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
 }
 
 .pi-sidebar-caption {
   color: var(--pi-text-muted);
-  font-size: 11px;
-  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 7px;
+  letter-spacing: 0.5px;
 }
+
+
+/* =========================
+  📊 SIDEBAR STATUS
+========================= */
+.pi-sidebar-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--pi-green);
+  background: rgba(39, 217, 120, 0.08);
+  border: 2px solid rgba(39, 217, 120, 0.3);
+  border-radius: var(--pi-radius-sm);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* =========================
+  🧰 SIDEBAR - FOOTER
+========================= */
+.pi-sidebar-footer {
+  margin-top: 26px;
+  padding-top: 15px;
+  border-top: 1px solid var(--pi-border);
+}
+
+.pi-sidebar-tech {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(8, 125, 235, 0.07);
+  border: 1px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+}
+
+.pi-sidebar-python { font-size: 30px; }
+
+.pi-sidebar-tech strong {
+  color: var(--pi-text-secondary);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.pi-sidebar-tech div div {
+  color: var(--pi-text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.pi-sidebar-slogan {
+  margin-top: 18px;
+  color: var(--pi-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pi-sidebar-slogan strong { color: var(--pi-orange); }
 
 /* =========================
   📜 SCROLLBAR
@@ -240,4 +351,6 @@ hr { border-color: var(--pi-border) !important; }
 @media (max-width: 900px) {
   .pi-header { align-items: flex-start; flex-direction: column; }
   .pi-header-title { font-size: 19px; }
+  .pi-sidebar-logo { width: 135px; }
+  .pi-sidebar-title { font-size: 16px; }
 }
