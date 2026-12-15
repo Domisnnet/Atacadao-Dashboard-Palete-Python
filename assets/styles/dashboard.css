@@ -319,6 +319,109 @@ p, label, span { color: inherit; }
 }
 
 /* =========================
+  🃏 CARDS
+========================= */
+.pi-card {
+  background: linear-gradient(180deg, #0B1D33 0%, #091B30 100%);
+  border: 1px solid var(--pi-border);
+  border-radius: var(--pi-radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--pi-shadow-card);
+}
+
+.pi-card h3 {
+  font-size: 16px !important;
+  margin-bottom: 2px !important;
+}
+
+.pi-big-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--pi-text-primary);
+  margin: 12px 0;
+}
+
+.pi-card-sub {
+  font-size: 12px;
+  color: var(--pi-text-secondary);
+  margin-bottom: 12px;
+}
+
+/* =========================
+  📊 KPI GRID
+========================= */
+.pi-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pi-kpi-card {
+  background: linear-gradient(180deg, #0B1D33, #091B30);
+  border: 1px solid var(--pi-border);
+  border-radius: var(--pi-radius-lg);
+  padding: 18px;
+  box-shadow: var(--pi-shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.pi-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.pi-kpi-blue::before { background: #19A7FF; }
+.pi-kpi-green::before { background: #27D978; }
+.pi-kpi-orange::before { background: #FF8500; }
+.pi-kpi-purple::before { background: #8A48F5; }
+
+.pi-kpi-top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.pi-kpi-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.pi-kpi-icon-blue { background: rgba(25,167,255,0.15); }
+.pi-kpi-icon-green { background: rgba(39,217,120,0.15); }
+.pi-kpi-icon-orange { background: rgba(255,133,0,0.15); }
+.pi-kpi-icon-purple { background: rgba(138,72,245,0.15); }
+
+.pi-kpi-label {
+  font-size: 13px;
+  color: var(--pi-text-secondary);
+  font-weight: 600;
+}
+
+.pi-kpi-value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--pi-text-primary);
+  line-height: 1.1;
+}
+
+.pi-kpi-sub {
+  font-size: 11px;
+  color: var(--pi-text-muted);
+  margin-top: 4px;
+}
+
+/* =========================
   🧰 SIDEBAR - FOOTER
 ========================= */
 .pi-sidebar-footer {
@@ -376,9 +479,17 @@ hr { border-color: var(--pi-border) !important; }
 /* =========================
   📱 RESPONSIVENESS
 ========================= */
+@media (max-width: 1100px) {
+  .pi-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 900px) {
   .pi-header { align-items: flex-start; flex-direction: column; }
   .pi-header-title { font-size: 19px; }
   .pi-sidebar-logo { width: 135px; }
   .pi-sidebar-title { font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+  .pi-kpi-grid { grid-template-columns: 1fr; }
 }

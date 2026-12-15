@@ -38,19 +38,19 @@ def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[l
   st.sidebar.markdown('<div class="pi-sidebar-section">NAVEGAÇÃO</div>', unsafe_allow_html=True)
   paginas = {
     "Visão Executiva": "▦",
-    "Fornecedores": "♟",
+    "Fornecedores": "👥",
     "PBR x CHEP": "⇄",
-    "Rastreabilidade": "⌕",
-    "Aging de Pendências": "◷",
-    "Financeiro": "▤",
-    "Acuracidade": "◎",
-    "Auditoria": "▣"
+    "Rastreabilidade": "🔍",
+    "Aging de Pendências": "⏳",
+    "Financeiro": "💰",
+    "Acuracidade": "🎯",
+    "Auditoria": "📋"
   }
 
   pagina = st.sidebar.radio(
     "Navegação",
     options=list(paginas.keys()),
-    format_func=lambda item: f"{paginas[item]}{item}",
+    format_func=lambda item: f"{paginas[item]}  {item}",
     label_visibility="collapsed",
     key="pi_navigation"
   )

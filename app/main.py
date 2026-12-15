@@ -38,7 +38,6 @@ df_filtrado = df[
 render_header(data_atualizacao=datetime.now().strftime("%d/%m/%Y às %H:%M"),status="SISTEMA OPERACIONAL")
 
 # 🧭 ROUTER — Roteamento das Páginas
-from app.views import aging, finance, accuracy, audit
 pagina = filtros["pagina"]
 if pagina == "Visão Executiva": overview.render(df_filtrado)
 elif pagina == "Fornecedores": suppliers.render(df_filtrado)
