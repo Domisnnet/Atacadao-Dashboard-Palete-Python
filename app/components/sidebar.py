@@ -4,10 +4,7 @@ from pathlib import Path
 from typing import Optional
 
 # 🧭 SIDEBAR
-def render_sidebar(
-  fornecedores: Optional[list] = None,
-  tipos_palete: Optional[list] = None
-) -> dict:
+def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[list] = None) -> dict:
   """Renderiza a Barra Lateral
   Args:
     fornecedores: Lista de Fornecedores Disponíveis.
@@ -20,32 +17,27 @@ def render_sidebar(
   caminho_logo = (Path(__file__).resolve().parents[2] / "assets" / "images" / "atacadao-logo.svg")
   if caminho_logo.exists():
     logo_svg = base64.b64encode(caminho_logo.read_bytes()).decode("utf-8")
-    st.sidebar.markdown(
-      f"""
+    st.sidebar.markdown(f"""
       <div class="pi-sidebar-brand">
         <img
           class="pi-sidebar-logo"
           src="data:image/svg+xml;base64,{logo_svg}"
           alt="Atacadão"
         />
-        <div class="pi-sidebar-title">
-          PALLET INTELLIGENCE
-        </div>
+        <div class="pi-sidebar-title">PALLET INTELLIGENCE</div>
         <div class="pi-sidebar-caption">
           BUSINESS INTELLIGENCE
           <br/>
           GESTÃO INTELIGENTE DE PALETES
         </div>
-      </div>
-      """
-      , unsafe_allow_html=True
-    )
+      </div>"""
+    , unsafe_allow_html=True)
   else: st.sidebar.error("Logotipo Atacadão não Encontrado.")
 
   # 🧭 NAVIGATION — Navegação Principal
   st.sidebar.markdown('<div class="pi-sidebar-section">NAVEGAÇÃO</div>', unsafe_allow_html=True)
   paginas = {
-    "Visão Executiva": "▦",
+    "Visão Executiva": " ▦",
     "Fornecedores": "♟",
     "PBR x CHEP": "⇄",
     "Rastreabilidade": "⌕",

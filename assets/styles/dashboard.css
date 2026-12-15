@@ -92,8 +92,8 @@ p, label, span { color: inherit; }
 [data-testid="stSidebar"] [data-testid="stRadio"] > div { gap: 5px; }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-  padding: 9px 10px;
-  border: 1px solid transparent;
+  padding: 10px;
+  border: 2px solid transparent;
   border-radius: var(--pi-radius-sm);
   transition: all 0.2s ease;
 }
@@ -123,7 +123,7 @@ p, label, span { color: inherit; }
 [data-testid="stSidebar"] [data-testid="stRadio"] > label { display: none; }
 
 .pi-sidebar-section {
-  margin: 18px 0 12px;
+  margin: 18px 12px;
   color: var(--pi-text-primary);
   font-size: 12px;
   font-weight: 800;
