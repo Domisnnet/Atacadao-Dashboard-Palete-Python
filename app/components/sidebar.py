@@ -60,4 +60,8 @@ def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[l
   , unsafe_allow_html=True)
 
   # 📤 OUTPUT
-  return {"Pagina": pagina,"Fornecedores": fornecedores_selecionados,"tipos_palete": tipos_selecionados}
+  return {
+    "pagina": pagina,
+    "fornecedores": fornecedores_selecionados,
+    "tipos_palete": tipos_selecionados
+  }
