@@ -290,6 +290,35 @@ p, label, span { color: inherit; }
 }
 
 /* =========================
+  📊 KPI CARDS
+========================= */
+[data-testid="stMetric"] {
+  background: var(--pi-bg-card);
+  border: 1px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+  padding: 16px;
+  box-shadow: var(--pi-shadow-card);
+}
+
+[data-testid="stMetricLabel"] p {
+  color: var(--pi-text-secondary) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+[data-testid="stMetricValue"] { color: var(--pi-text-primary) !important; }
+
+/* =========================
+  📋 DATAFRAME
+========================= */
+[data-testid="stDataFrame"] {
+  background: var(--pi-bg-card);
+  border: 1px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+  overflow: hidden;
+}
+
+/* =========================
   🧰 SIDEBAR - FOOTER
 ========================= */
 .pi-sidebar-footer {
