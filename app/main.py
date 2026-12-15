@@ -13,11 +13,14 @@ from app.components.sidebar import render_sidebar
 from app.views import overview, suppliers, pallets, traceability, aging, finance, accuracy, audit
 
 # 🖥 PAGE — Configuração da Página
-st.set_page_config(page_title="Pallet Intelligence - Atacadão", page_icon="📦", layout="wide")
+st.set_page_config(
+  page_title="Pallet Intelligence - Atacadão", page_icon="📦", layout="wide"
+)
 
 # 🎨 STYLES — Carregamento do CSS
 caminho_css = os.path.join(BASE_DIR, "assets", "styles", "dashboard.css")
-with open(caminho_css, "r", encoding="utf-8") as arquivo: css = arquivo.read()
+with open(caminho_css, "r", encoding="utf-8") as arquivo:
+  css = arquivo.read()
 st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 # 📂 DATA — Carregamento dos Dados
@@ -35,7 +38,9 @@ df_filtrado = df[
 ]
 
 # 🏢 HEADER — Cabeçalho Executivo
-render_header(data_atualizacao=datetime.now().strftime("%d/%m/%Y às %H:%M"),status="SISTEMA OPERACIONAL")
+render_header(
+  data_atualizacao=datetime.now().strftime("%d/%m/%Y às %H:%M"), status="SISTEMA OPERACIONAL"
+)
 
 # 🧭 ROUTER — Roteamento das Páginas
 pagina = filtros["pagina"]

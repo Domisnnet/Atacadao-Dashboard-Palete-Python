@@ -4,7 +4,7 @@ from typing import Optional
 
 # 🏢 HEADER
 def render_header(data_atualizacao: Optional[str] = None, status: str = "SISTEMA OPERACIONAL") -> None:
-  """Renderiza o Cabeçalho."""
+  """Renderiza o Cabeçalho"""
   titulo = "PALLET INTELLIGENCE"
   subtitulo = "ATACADÃO | GESTÃO INTELIGENTE DE PALETES"
   atualizacao = (f"Última atualização: {escape(str(data_atualizacao))}"

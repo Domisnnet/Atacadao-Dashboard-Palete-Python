@@ -27,16 +27,16 @@ def processar_dados(caminho_csv: str) -> pd.DataFrame:
   df["Faixa_Aging"] = df["Dias_Retido"].apply(_classificar_aging)
 
   # 💰 FINANCEIRO — Valor retido estimado
-  # É ESSE TRECHO QUE ESTAVA FALTANDO NO SEU ETL ANTIGO
   df["Valor_Unitario"] = df["Tipo_Palete"].apply(
     lambda tipo: VALOR_CHEP if str(tipo).upper() == "CHEP" else VALOR_PBR
   )
   df["Valor_Retido"] = df["Saldo_Retido"] * df["Valor_Unitario"]
+
   return df
 
 # 🏷 HELPER — Classificação de Status
 def _classificar_status(linha) -> str:
-  """Classifica o status a partir de Recebida x Devolvida"""
+  """Classifica o status a partir de Recebida x Devolvida."""
   recebida = linha["Qtd_Recebida"]
   devolvida = linha["Qtd_Devolvida"]
   if devolvida == 0: return "Pendente"
@@ -45,7 +45,7 @@ def _classificar_status(linha) -> str:
 
 # ⏳ HELPER — Faixa de Aging
 def _classificar_aging(dias: int) -> str:
-  """Classifica os dias retidos em faixas Operacionais"""
+  """Classifica os dias retidos em faixas operacionais."""
   if dias <= 7: return "0-7 dias"
   if dias <= 15: return "8-15 dias"
   if dias <= 30: return "16-30 dias"

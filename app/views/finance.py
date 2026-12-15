@@ -7,10 +7,6 @@ VALOR_CHEP = 85.00
 # 💰 PAGE — Financeiro
 def render(df_filtrado) -> None:
   """Renderiza o Financeiro com base no Valor_Retido"""
-  st.subheader("Financeiro")
-  st.caption("Valores estimados a partir de VALOR_PBR / VALOR_CHEP em src/etl.py")
-
-  # 🛡 DEFESA — Recalcula se o ETL não trouxe a coluna
   df = df_filtrado.copy()
   if "Valor_Retido" not in df.columns:
     df["Valor_Unitario"] = df["Tipo_Palete"].apply(
@@ -22,14 +18,17 @@ def render(df_filtrado) -> None:
   total_paletes = df["Saldo_Retido"].sum()
   ticket_medio = total_retido / total_paletes if total_paletes > 0 else 0
 
-  col1, col2, col3 = st.columns(3)
-  col1.metric("💰 Valor Retido no CD", f"R$ {total_retido:,.2f}")
-  col2.metric("📦 Paletes Retidos", f"{total_paletes} un")
-  col3.metric("📊 Ticket Médio Retido", f"R$ {ticket_medio:,.2f}")
-  st.divider()
+  with st.container(border=True):
+    st.subheader("Financeiro")
+    st.caption("Valores estimados a partir de VALOR_PBR / VALOR_CHEP em src/etl.py")
+    col1, col2, col3 = st.columns(3)
+    col1.metric("💰 Valor Retido no CD", f"R$ {total_retido:,.2f}")
+    col2.metric("📦 Paletes Retidos", f"{total_paletes} un")
+    col3.metric("📊 Ticket Médio Retido", f"R$ {ticket_medio:,.2f}")
 
-  df_fin = (df.groupby(["Fornecedor", "Tipo_Palete"])
-    .agg(Retido=("Saldo_Retido", "sum"), Valor=("Valor_Retido", "sum"))
-    .reset_index() .sort_values("Valor", ascending=False)
-  )
-  st.dataframe(df_fin, width="stretch", hide_index=True)
+  with st.container(border=True):
+    df_fin = (df.groupby(["Fornecedor", "Tipo_Palete"])
+      .agg(Retido=("Saldo_Retido", "sum"), Valor=("Valor_Retido", "sum"))
+      .reset_index() .sort_values("Valor", ascending=False)
+    )
+    st.dataframe(df_fin, width="stretch", hide_index=True)

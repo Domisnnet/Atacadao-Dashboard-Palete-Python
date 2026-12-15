@@ -2,41 +2,28 @@
   🎨 DESIGN TOKENS
 ========================= */
 :root {
-  /* 🌌 BACKGROUNDS */
   --pi-bg-primary: #061426;
   --pi-bg-secondary: #091B30;
   --pi-bg-sidebar: #041326;
   --pi-bg-card: #0B1D33;
   --pi-bg-card-hover: #102641;
   --pi-bg-surface: #0E223A;
-
-  /* 🏷️ BRAND */
   --pi-blue: #087DEB;
   --pi-blue-light: #19A7FF;
   --pi-cyan: #19C8E8;
-
-  /* 🎯 ACCENTS */
   --pi-orange: #FF8500;
   --pi-gold: #D9A52E;
   --pi-green: #27D978;
   --pi-purple: #8A48F5;
   --pi-red: #EF4444;
-
-  /* ✍️ TEXT */
   --pi-text-primary: #EAF2FF;
   --pi-text-secondary: #A8B9CE;
   --pi-text-muted: #71869F;
-
-  /* 📐 BORDERS */
   --pi-border: rgba(65, 139, 207, 0.3);
   --pi-border-active: rgba(8, 125, 235, 0.6);
-
-  /* ✨ EFFECTS */
   --pi-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
   --pi-glow-blue: 0 0 18px rgba(8, 125, 235, 0.22);
   --pi-glow-orange: 0 0 18px rgba(255, 133, 0, 0.20);
-
-  /* 🔲 RADIUS */
   --pi-radius-sm: 8px;
   --pi-radius-md: 12px;
   --pi-radius-lg: 16px;
@@ -67,7 +54,7 @@ body,
 }
 
 /* =========================
-  ✍️ TYPOGRAPHY
+  ✍ TYPOGRAPHY
 ========================= */
 h1, h2, h3 {
   color: var(--pi-text-primary) !important;
@@ -86,9 +73,7 @@ p, label, span { color: inherit; }
 }
 
 [data-testid="stSidebar"] > div:first-child { background: transparent; }
-
 [data-testid="stSidebarContent"] { padding: 1rem 0.85rem; }
-
 [data-testid="stSidebar"] [data-testid="stRadio"] > div { gap: 5px; }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
@@ -96,6 +81,8 @@ p, label, span { color: inherit; }
   border: 2px solid transparent;
   border-radius: var(--pi-radius-sm);
   transition: all 0.2s ease;
+  width: 100%;
+  cursor: pointer;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label p {
@@ -122,6 +109,15 @@ p, label, span { color: inherit; }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] > label { display: none; }
 
+[data-testid="stSidebar"] [data-testid="stRadio"] input { display: none !important; }
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child { display: none !important; }
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:last-child {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
 .pi-sidebar-section {
   margin: 18px 12px;
   color: var(--pi-text-primary);
@@ -131,7 +127,7 @@ p, label, span { color: inherit; }
 }
 
 /* =========================
-  🎛️ STREAMLIT INPUTS
+  🎛 STREAMLIT INPUTS
 ========================= */
 [data-baseweb="select"] > div,
 [data-baseweb="input"] > div {
@@ -146,15 +142,15 @@ p, label, span { color: inherit; }
 
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] { margin-bottom: 12px; }
 
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] label { 
-  color: var(--pi-text-secondary); 
-  font-size: 12px; font-weight: 600; 
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] label {
+  color: var(--pi-text-secondary);
+  font-size: 12px; font-weight: 600;
 }
 
 [data-testid="stCheckbox"] label { color: var(--pi-text-secondary); }
 
 /* =========================
-  🖱️ BUTTONS
+  🖱 BUTTONS
 ========================= */
 .stButton > button {
   background: linear-gradient(135deg, var(--pi-blue), #075BB4);
@@ -189,29 +185,18 @@ p, label, span { color: inherit; }
   box-shadow: var(--pi-shadow-card);
 }
 
-.pi-header-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.pi-header-brand { display: flex; align-items: center; gap: 14px; }
+
+.pi-header-icon { color: var(--pi-orange); font-size: 34px; }
+
+.pi-header-title { 
+  color: var(--pi-text-primary); 
+  font-size: 23px; 
+  font-weight: 800; 
+  letter-spacing: 0.5px; 
 }
 
-.pi-header-icon {
-  color: var(--pi-orange);
-  font-size: 34px;
-}
-
-.pi-header-title {
-  color: var(--pi-text-primary);
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.pi-header-subtitle {
-  color: var(--pi-text-secondary);
-  font-size: 12px;
-  margin-top: 4px;
-}
+.pi-header-subtitle { color: var(--pi-text-secondary); font-size: 12px; margin-top: 4px; }
 
 .pi-system-status {
   display: inline-flex;
@@ -236,7 +221,7 @@ p, label, span { color: inherit; }
 }
 
 /* =========================
-  🏷️ SIDEBAR BRAND
+  🏷 SIDEBAR BRAND
 ========================= */
 .pi-sidebar-brand {
   display: flex;
@@ -248,28 +233,22 @@ p, label, span { color: inherit; }
   border-bottom: 2px solid var(--pi-border);
 }
 
-.pi-sidebar-logo {
-  display: block;
-  width: 165px;
-  max-width: 100%;
-  height: auto;
-  margin-bottom: 16px;
+.pi-sidebar-logo { display: block; width: 165px; max-width: 100%; height: auto; margin-bottom: 16px; }
+
+.pi-sidebar-title { 
+  color: var(--pi-text-primary); 
+  font-size: 18px; 
+  font-weight: 900; 
+  letter-spacing: 0.4px; 
+  line-height: 1.2; 
 }
 
-.pi-sidebar-title {
-  color: var(--pi-text-primary);
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: 0.4px;
-  line-height: 1.2;
-}
-
-.pi-sidebar-caption {
-  color: var(--pi-text-muted);
-  font-size: 10px;
-  line-height: 1.6;
-  margin-top: 7px;
-  letter-spacing: 0.5px;
+.pi-sidebar-caption { 
+  color: var(--pi-text-muted); 
+  font-size: 10px; 
+  line-height: 1.6; 
+  margin-top: 7px; 
+  letter-spacing: 0.5px; 
 }
 
 /* =========================
@@ -290,73 +269,24 @@ p, label, span { color: inherit; }
 }
 
 /* =========================
-  📊 KPI CARDS
+  🃏 CARDS NATIVOS
 ========================= */
-[data-testid="stMetric"] {
-  background: var(--pi-bg-card);
-  border: 1px solid var(--pi-border);
-  border-radius: var(--pi-radius-md);
-  padding: 16px;
-  box-shadow: var(--pi-shadow-card);
-}
-
-[data-testid="stMetricLabel"] p {
-  color: var(--pi-text-secondary) !important;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-[data-testid="stMetricValue"] { color: var(--pi-text-primary) !important; }
-
-/* =========================
-  📋 DATAFRAME
-========================= */
-[data-testid="stDataFrame"] {
-  background: var(--pi-bg-card);
-  border: 1px solid var(--pi-border);
-  border-radius: var(--pi-radius-md);
-  overflow: hidden;
-}
-
-/* =========================
-  🃏 CARDS
-========================= */
-.pi-card {
+[data-testid="stVerticalBlockBorderWrapper"] {
   background: linear-gradient(180deg, #0B1D33 0%, #091B30 100%);
-  border: 1px solid var(--pi-border);
-  border-radius: var(--pi-radius-lg);
-  padding: 18px;
-  margin-bottom: 16px;
+  border: 1px solid var(--pi-border) !important;
+  border-radius: var(--pi-radius-lg) !important;
   box-shadow: var(--pi-shadow-card);
+  padding: 8px 4px;
 }
 
-.pi-card h3 {
-  font-size: 16px !important;
-  margin-bottom: 2px !important;
-}
+.pi-big-number { font-size: 28px; font-weight: 800; color: var(--pi-text-primary); margin: 12px 0; }
 
-.pi-big-number {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--pi-text-primary);
-  margin: 12px 0;
-}
-
-.pi-card-sub {
-  font-size: 12px;
-  color: var(--pi-text-secondary);
-  margin-bottom: 12px;
-}
+.pi-card-sub { font-size: 12px; color: var(--pi-text-secondary); margin-bottom: 12px; }
 
 /* =========================
   📊 KPI GRID
 ========================= */
-.pi-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
-}
+.pi-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
 
 .pi-kpi-card {
   background: linear-gradient(180deg, #0B1D33, #091B30);
@@ -368,100 +298,97 @@ p, label, span { color: inherit; }
   overflow: hidden;
 }
 
-.pi-kpi-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-}
+.pi-kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
 
 .pi-kpi-blue::before { background: #19A7FF; }
+
 .pi-kpi-green::before { background: #27D978; }
+
 .pi-kpi-orange::before { background: #FF8500; }
+
 .pi-kpi-purple::before { background: #8A48F5; }
 
-.pi-kpi-top {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
+.pi-kpi-top { display: flex; gap: 14px; align-items: flex-start; }
 
 .pi-kpi-icon {
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
+  width: 48px; height: 48px; min-width: 48px;
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   font-size: 24px;
 }
 
 .pi-kpi-icon-blue { background: rgba(25,167,255,0.15); }
+
 .pi-kpi-icon-green { background: rgba(39,217,120,0.15); }
+
 .pi-kpi-icon-orange { background: rgba(255,133,0,0.15); }
+
 .pi-kpi-icon-purple { background: rgba(138,72,245,0.15); }
 
-.pi-kpi-label {
-  font-size: 13px;
-  color: var(--pi-text-secondary);
-  font-weight: 600;
+.pi-kpi-label { font-size: 13px; color: var(--pi-text-secondary); font-weight: 600; }
+
+.pi-kpi-value { font-size: 30px; font-weight: 800; color: var(--pi-text-primary); line-height: 1.1; }
+
+.pi-kpi-sub { font-size: 11px; color: var(--pi-text-muted); margin-top: 4px; }
+
+/* =========================
+  📊 KPI CARDS ANTIGOS + DATAFRAME
+========================= */
+[data-testid="stMetric"] {
+  background: var(--pi-bg-card);
+  border: 1px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+  padding: 16px;
+  box-shadow: var(--pi-shadow-card);
 }
 
-.pi-kpi-value {
-  font-size: 30px;
-  font-weight: 800;
-  color: var(--pi-text-primary);
-  line-height: 1.1;
+[data-testid="stMetricLabel"] p { 
+  color: var(--pi-text-secondary) !important; 
+  font-size: 13px; font-weight: 600; 
 }
 
-.pi-kpi-sub {
-  font-size: 11px;
-  color: var(--pi-text-muted);
-  margin-top: 4px;
+[data-testid="stMetricValue"] { color: var(--pi-text-primary) !important; }
+
+[data-testid="stDataFrame"] {
+  background: var(--pi-bg-card);
+  border: 2px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+  overflow: hidden;
 }
 
 /* =========================
   🧰 SIDEBAR - FOOTER
 ========================= */
-.pi-sidebar-footer {
-  margin-top: 26px;
-  padding-top: 15px;
-  border-top: 1px solid var(--pi-border);
-}
+.pi-sidebar-footer { margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--pi-border); }
 
 .pi-sidebar-tech {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: flex; align-items: center; gap: 12px;
   padding: 12px;
   background: rgba(8, 125, 235, 0.07);
-  border: 1px solid var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-radius: var(--pi-radius-md);
 }
 
 .pi-sidebar-python { font-size: 30px; }
 
-.pi-sidebar-tech strong {
-  color: var(--pi-text-secondary);
-  font-size: 10px;
-  letter-spacing: 0.8px;
-}
+.pi-sidebar-tech strong { color: var(--pi-text-secondary); font-size: 10px; letter-spacing: 0.8px; }
 
-.pi-sidebar-tech div div {
-  color: var(--pi-text-muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
+.pi-sidebar-tech div div { color: var(--pi-text-muted); font-size: 10px; line-height: 1.5; }
 
-.pi-sidebar-slogan {
-  margin-top: 18px;
-  color: var(--pi-text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
+.pi-sidebar-slogan { 
+  margin-top: 18px; 
+  color: var(--pi-text-secondary); 
+  font-size: 14px; 
+  line-height: 1.5; 
 }
 
 .pi-sidebar-slogan strong { color: var(--pi-orange); }
+
+/* =========================
+  🚫 NAVIGATION
+========================= */
+[data-testid="stSidebarNav"],
+[data-testid="stSidebarNavItems"] { display: none !important; }
 
 /* =========================
   📜 SCROLLBAR
