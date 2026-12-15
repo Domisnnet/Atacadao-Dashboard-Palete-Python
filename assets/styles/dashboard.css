@@ -1,0 +1,243 @@
+/* =========================
+  DESIGN TOKENS
+========================= */
+:root {
+  /* BACKGROUNDS */
+  --pi-bg-primary: #061426;
+  --pi-bg-secondary: #091B30;
+  --pi-bg-sidebar: #041326;
+  --pi-bg-card: #0B1D33;
+  --pi-bg-card-hover: #102641;
+  --pi-bg-surface: #0E223A;
+
+  /* BRAND */
+  --pi-blue: #087DEB;
+  --pi-blue-light: #19A7FF;
+  --pi-cyan: #19C8E8;
+
+  /* ACCENTS */
+  --pi-orange: #FF8500;
+  --pi-gold: #D9A52E;
+  --pi-green: #27D978;
+  --pi-purple: #8A48F5;
+  --pi-red: #EF4444;
+
+  /* TEXT */
+  --pi-text-primary: #EAF2FF;
+  --pi-text-secondary: #A8B9CE;
+  --pi-text-muted: #71869F;
+
+  /* BORDERS */
+  --pi-border: rgba(65, 139, 207, 0.25);
+  --pi-border-active: rgba(8, 125, 235, 0.65);
+
+  /* EFFECTS */
+  --pi-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --pi-glow-blue: 0 0 18px rgba(8, 125, 235, 0.22);
+  --pi-glow-orange: 0 0 18px rgba(255, 133, 0, 0.20);
+
+  /* RADIUS */
+  --pi-radius-sm: 8px;
+  --pi-radius-md: 12px;
+  --pi-radius-lg: 16px;
+}
+
+/* =========================
+  GLOBAL
+========================= */
+html,
+body,
+[data-testid="stAppViewContainer"] {
+  background-color: var(--pi-bg-primary);
+  color: var(--pi-text-primary);
+}
+
+[data-testid="stHeader"] { background: transparent; }
+
+[data-testid="stAppViewContainer"] > .main {
+  background: radial-gradient(ellipse at 70% 0%, rgba(8, 125, 235, 0.07), 
+  transparent 45%), var(--pi-bg-primary);
+}
+
+[data-testid="stMainBlockContainer"] {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  max-width: 100%;
+}
+
+/* =========================
+  TYPOGRAPHY
+========================= */
+html,
+body,
+[data-testid="stAppViewContainer"] {
+  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3 {
+  color: var(--pi-text-primary) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px;
+}
+
+p, label, span { color: inherit; }
+
+/* =========================
+  SIDEBAR
+========================= */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #041326 0%, #071B32 65%, #061426 100%);
+  border-right: 2px solid var(--pi-border);
+}
+
+[data-testid="stSidebar"] > div:first-child { background: transparent; }
+[data-testid="stSidebarContent"] { padding: 1.2rem 0.9rem; }
+
+/* =========================
+  STREAMLIT INPUTS
+========================= */
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div { 
+  background-color: var(--pi-bg-surface); 
+  border-color: var(--pi-border); 
+  border-radius: var(--pi-radius-sm); 
+}
+
+[data-baseweb="popover"] { background-color: var(--pi-bg-card); }
+[data-testid="stMultiSelect"] span { color: var(--pi-text-primary); }
+[data-testid="stCheckbox"] label { color: var(--pi-text-secondary); }
+
+/* =========================
+  BUTTONS
+========================= */
+.stButton > button {
+  background: linear-gradient(135deg, var(--pi-blue), #075BB4);
+  color: white;
+  border: 2px solid var(--pi-border-active);
+  border-radius: var(--pi-radius-sm);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.stButton > button:hover {
+  background: linear-gradient(135deg, var(--pi-blue-light), var(--pi-blue));
+  border-color: var(--pi-cyan);
+  box-shadow: var(--pi-glow-blue);
+  transform: translateY(-1px);
+}
+
+/* =========================
+  CUSTOM HEADER
+========================= */
+.pi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px;
+  margin-bottom: 24px;
+  background: linear-gradient(110deg, #041326, #0A2039);
+  border: 2px solid var(--pi-border);
+  border-bottom: 2px solid var(--pi-orange);
+  border-radius: var(--pi-radius-md);
+  box-shadow: var(--pi-shadow-card);
+}
+
+.pi-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pi-header-icon {
+  color: var(--pi-orange);
+  font-size: 34px;
+}
+
+.pi-header-title {
+  color: var(--pi-text-primary);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pi-header-subtitle {
+  color: var(--pi-text-secondary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.pi-system-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  color: var(--pi-green);
+  background: rgba(39, 217, 120, 0.09);
+  border: 2px solid rgba(39, 217, 120, 0.3);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pi-status-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--pi-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--pi-green);
+}
+
+/* =========================
+  SIDEBAR BRAND
+========================= */
+.pi-sidebar-brand {
+  text-align: center;
+  padding: 12px 4px 24px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--pi-border);
+}
+
+.pi-sidebar-logo {
+  color: var(--pi-orange);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: var(--pi-glow-orange);
+}
+
+.pi-sidebar-title {
+  color: var(--pi-text-primary);
+  font-size: 19px;
+  font-weight: 800;
+  margin-top: 12px;
+  letter-spacing: 0.5px;
+}
+
+.pi-sidebar-caption {
+  color: var(--pi-text-muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* =========================
+  SCROLLBAR
+========================= */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--pi-bg-primary); }
+::-webkit-scrollbar-thumb { background: #244665; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pi-blue); }
+
+/* =========================
+  DIVIDERS
+========================= */
+hr { border-color: var(--pi-border) !important; }
+
+/* =========================
+  RESPONSIVENESS
+========================= */
+@media (max-width: 900px) {
+  .pi-header { align-items: flex-start; flex-direction: column; }
+  .pi-header-title { font-size: 19px; }
+}
