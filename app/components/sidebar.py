@@ -37,7 +37,7 @@ def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[l
   # 🧭 NAVIGATION — Navegação Principal
   st.sidebar.markdown('<div class="pi-sidebar-section">NAVEGAÇÃO</div>', unsafe_allow_html=True)
   paginas = {
-    "Visão Executiva": " ▦",
+    "Visão Executiva": "▦",
     "Fornecedores": "♟",
     "PBR x CHEP": "⇄",
     "Rastreabilidade": "⌕",
