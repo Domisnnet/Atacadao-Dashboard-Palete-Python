@@ -1,33 +1,46 @@
 import streamlit as st
+
+from app.components.charts import CORES_TIPOS, _aplicar_layout
+from app.components.tables import render_dataframe
 import plotly.express as px
 
-# 🔄 PAGE — PBR x CHEP
+
 def render(df_filtrado) -> None:
-  """Renderiza a comparação PBR x CHEP."""
-  col1, col2 = st.columns(2)
-  
-  with col1:
-    with st.container(border=True):
-      st.subheader("PBR x CHEP")
-      df_tipo = (
-        df_filtrado.groupby("Tipo_Palete")
+    """Compara recebimentos, devoluções e retenção entre PBR e CHEP."""
+    st.subheader("Comparativo PBR x CHEP")
+    col_chart, col_table = st.columns([1.15, 1])
+
+    df_tipo = (
+        df_filtrado.groupby("Tipo_Palete", dropna=False)
         .agg(
-          Recebido=("Qtd_Recebida", "sum"),
-          Devolvido=("Qtd_Devolvida", "sum"),
-          Retido=("Saldo_Retido", "sum")
+            Recebido=("Qtd_Recebida", "sum"),
+            Devolvido=("Qtd_Devolvida", "sum"),
+            Retido=("Saldo_Retido", "sum"),
         )
         .reset_index()
-      )
-      st.dataframe(df_tipo, width="stretch", hide_index=True)
-      
-  with col2:
-    with st.container(border=True):
-      st.subheader("Saldo Retido por Tipo")
-      df_tipo = (df_filtrado.groupby("Tipo_Palete")["Saldo_Retido"].sum().reset_index())
-      if not df_tipo.empty:
-        fig = px.bar(df_tipo, x="Tipo_Palete", y="Saldo_Retido", color="Tipo_Palete")
-        fig.update_layout(
-          plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-          font=dict(color="#FAFAFA"), xaxis_title="", yaxis_title=""
-        )
-        st.plotly_chart(fig, width="stretch")
+    )
+
+    with col_chart:
+        with st.container(border=True):
+            st.markdown("### Movimentação por Tipo")
+            if df_tipo.empty:
+                st.info("Não há movimentações para os filtros selecionados.")
+            else:
+                fig = px.bar(
+                    df_tipo,
+                    x="Tipo_Palete",
+                    y=["Recebido", "Devolvido", "Retido"],
+                    barmode="group",
+                    color_discrete_map={
+                        "Recebido": "#19A7FF",
+                        "Devolvido": "#27D978",
+                        "Retido": "#FF8500",
+                    },
+                )
+                _aplicar_layout(fig, altura=340)
+                st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
+
+    with col_table:
+        with st.container(border=True):
+            st.markdown("### Resumo Operacional")
+            render_dataframe(df_tipo, "Não há dados para comparar.")

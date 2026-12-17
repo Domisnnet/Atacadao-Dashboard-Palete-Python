@@ -1,31 +1,35 @@
-import streamlit as st
 from html import escape
 from typing import Optional
 
-# 🏢 HEADER
-def render_header(data_atualizacao: Optional[str] = None, status: str = "SISTEMA OPERACIONAL") -> None:
-  """Renderiza o Cabeçalho"""
-  titulo = "PALLET INTELLIGENCE"
-  subtitulo = "ATACADÃO | GESTÃO INTELIGENTE DE PALETES"
-  atualizacao = (f"Última atualização: {escape(str(data_atualizacao))}"
-    if data_atualizacao
-    else "Monitoramento Operacional"
-  )
-  status_seguro = escape(str(status))
+import streamlit as st
 
-  # 🎨 RENDER — Cabeçalho
-  header_html = ""
-  header_html += '<div class="pi-header">'
-  header_html += '<div class="pi-header-brand">'
-  header_html += '<div class="pi-header-icon">📦</div>'
-  header_html += "<div>"
-  header_html += f'<div class="pi-header-title">{titulo}</div>'
-  header_html += f'<div class="pi-header-subtitle">{subtitulo}</div>'
-  header_html += f'<div style="color: #71869F; font-size: 11px; margin-top: 6px;">{atualizacao}</div>'
-  header_html += "</div>"
-  header_html += "</div>"
-  header_html += '<div class="pi-system-status">'
-  header_html += f'<span class="pi-status-dot"></span>{status_seguro}'
-  header_html += "</div>"
-  header_html += "</div>"
-  st.markdown(header_html, unsafe_allow_html=True)
+
+def render_header(
+    data_atualizacao: Optional[str] = None,
+    status: str = "SISTEMA OPERACIONAL",
+) -> None:
+    """Renderiza o cabeçalho executivo do PALLET INTELLIGENCE."""
+    atualizacao = (
+        f"Última atualização dos dados: {escape(str(data_atualizacao))}"
+        if data_atualizacao
+        else "Monitoramento operacional"
+    )
+
+    # 🏢 HEADER — Cabeçalho executivo e situação do sistema
+    header_html = f"""
+    <div class="pi-header">
+        <div class="pi-header-brand">
+            <div class="pi-header-icon">📦</div>
+            <div class="pi-header-copy">
+                <div class="pi-header-title">PALLET INTELLIGENCE</div>
+                <div class="pi-header-subtitle">ATACADÃO | GESTÃO INTELIGENTE DE PALETES</div>
+                <div class="pi-header-updated">{atualizacao}</div>
+            </div>
+        </div>
+        <div class="pi-system-status">
+            <span class="pi-status-dot"></span>
+            {escape(str(status))}
+        </div>
+    </div>
+    """
+    st.markdown(header_html, unsafe_allow_html=True)

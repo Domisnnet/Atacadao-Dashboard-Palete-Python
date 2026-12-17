@@ -1,52 +1,104 @@
+from pathlib import Path
+from typing import Union
+
 import pandas as pd
-from datetime import datetime
 
-# ⚙ CONFIG — Valores de Referência para Financeiro
-VALOR_PBR = 35.00
-VALOR_CHEP = 85.00
+# 💰 FINANCIAL — Valores unitários de referência para estimativa
+VALORES_UNITARIOS = {
+    "PBR": 35.00,
+    "CHEP": 85.00,
+}
 
-# 📂 ETL — Processamento dos Dados
-def processar_dados(caminho_csv: str) -> pd.DataFrame:
-  """Lê o CSV bruto e cria as colunas derivadas do Dashboard"""
-  df = pd.read_csv(caminho_csv)
+# 📋 SCHEMA — Colunas obrigatórias do arquivo de origem
+COLUNAS_OBRIGATORIAS = [
+    "Data_Entrada",
+    "NF_Entrada",
+    "Fornecedor",
+    "Tipo_Palete",
+    "Qtd_Recebida",
+    "Qtd_Devolvida",
+    "NF_Devolucao_Ref",
+]
 
-  # 🧹 LIMPEZA — Tipos corretos
-  df["Data_Entrada"] = pd.to_datetime(df["Data_Entrada"], errors="coerce")
-  df["Qtd_Recebida"] = pd.to_numeric(df["Qtd_Recebida"], errors="coerce").fillna(0).astype(int)
-  df["Qtd_Devolvida"] = pd.to_numeric(df["Qtd_Devolvida"], errors="coerce").fillna(0).astype(int)
-  df["NF_Entrada"] = df["NF_Entrada"].astype(str)
-  df["NF_Devolucao_Ref"] = df["NF_Devolucao_Ref"].astype(str)
 
-  # 📊 DERIVADAS — Saldo e Status
-  df["Saldo_Retido"] = df["Qtd_Recebida"] - df["Qtd_Devolvida"]
-  df["Status_Devolucao"] = df.apply(_classificar_status, axis=1)
+def processar_dados(caminho_csv: Union[str, Path]) -> pd.DataFrame:
+    """Lê o CSV, valida sua estrutura e acrescenta campos operacionais."""
+    caminho = Path(caminho_csv)
+    if not caminho.is_file():
+        raise FileNotFoundError(f"Arquivo de dados não encontrado: {caminho}")
 
-  # ⏳ AGING — Dias retido no CD
-  hoje = pd.Timestamp(datetime.now().date())
-  df["Dias_Retido"] = (hoje - df["Data_Entrada"]).dt.days.fillna(0).astype(int)
-  df["Faixa_Aging"] = df["Dias_Retido"].apply(_classificar_aging)
+    # 📥 EXTRACT — Leitura preservando zeros à esquerda nas notas fiscais
+    df = pd.read_csv(
+        caminho,
+        dtype={"NF_Entrada": "string", "NF_Devolucao_Ref": "string"},
+    )
 
-  # 💰 FINANCEIRO — Valor retido estimado
-  df["Valor_Unitario"] = df["Tipo_Palete"].apply(
-    lambda tipo: VALOR_CHEP if str(tipo).upper() == "CHEP" else VALOR_PBR
-  )
-  df["Valor_Retido"] = df["Saldo_Retido"] * df["Valor_Unitario"]
+    # 🛡️ VALIDATION — Verificação do contrato de dados
+    colunas_ausentes = [coluna for coluna in COLUNAS_OBRIGATORIAS if coluna not in df.columns]
+    if colunas_ausentes:
+        faltantes = ", ".join(colunas_ausentes)
+        raise ValueError(f"CSV fora do padrão. Colunas ausentes: {faltantes}")
 
-  return df
+    # 🧹 TRANSFORM — Normalização de tipos e textos
+    df = df.copy()
+    df["Data_Entrada"] = pd.to_datetime(df["Data_Entrada"], errors="coerce")
+    for coluna in ("Qtd_Recebida", "Qtd_Devolvida"):
+        df[coluna] = pd.to_numeric(df[coluna], errors="coerce").fillna(0).astype("int64")
 
-# 🏷 HELPER — Classificação de Status
-def _classificar_status(linha) -> str:
-  """Classifica o status a partir de Recebida x Devolvida."""
-  recebida = linha["Qtd_Recebida"]
-  devolvida = linha["Qtd_Devolvida"]
-  if devolvida == 0: return "Pendente"
-  if devolvida < recebida: return "Parcial"
-  return "Devolvido"
+    for coluna in ("NF_Entrada", "NF_Devolucao_Ref", "Fornecedor", "Tipo_Palete"):
+        df[coluna] = df[coluna].astype("string").str.strip()
+        df[coluna] = df[coluna].replace("", pd.NA)
 
-# ⏳ HELPER — Faixa de Aging
+    # 📊 DERIVED — Saldo operacional e divergências de quantidade
+    diferenca = df["Qtd_Recebida"] - df["Qtd_Devolvida"]
+    df["Saldo_Retido"] = diferenca.clip(lower=0).astype("int64")
+    df["Qtd_Excedente"] = (-diferenca).clip(lower=0).astype("int64")
+    df["Status_Devolucao"] = df.apply(_classificar_status, axis=1)
+
+    # ⏳ AGING — Idade das pendências em dias
+    hoje = pd.Timestamp.now().normalize()
+    dias = (hoje - df["Data_Entrada"]).dt.days
+    df["Dias_Retido"] = dias.fillna(0).clip(lower=0).astype("int64")
+    df["Faixa_Aging"] = df.apply(_classificar_aging_linha, axis=1)
+
+    # 💰 FINANCIAL — Exposição estimada somente sobre saldo positivo
+    tipos_normalizados = df["Tipo_Palete"].str.upper()
+    df["Valor_Unitario"] = tipos_normalizados.map(VALORES_UNITARIOS).fillna(0.0)
+    df["Valor_Retido"] = df["Saldo_Retido"] * df["Valor_Unitario"]
+
+    return df
+
+
+def _classificar_status(linha: pd.Series) -> str:
+    """Classifica a devolução sem ocultar quantidade devolvida em excesso."""
+    recebida = int(linha["Qtd_Recebida"])
+    devolvida = int(linha["Qtd_Devolvida"])
+
+    if recebida < 0 or devolvida < 0:
+        return "Quantidade inválida"
+    if devolvida > recebida:
+        return "Divergência"
+    if devolvida == 0:
+        return "Pendente"
+    if devolvida < recebida:
+        return "Parcial"
+    return "Devolvido"
+
+
 def _classificar_aging(dias: int) -> str:
-  """Classifica os dias retidos em faixas operacionais."""
-  if dias <= 7: return "0-7 dias"
-  if dias <= 15: return "8-15 dias"
-  if dias <= 30: return "16-30 dias"
-  return "30+ dias"
+    """Converte a idade de uma pendência em uma faixa operacional."""
+    if dias <= 7:
+        return "0-7 dias"
+    if dias <= 15:
+        return "8-15 dias"
+    if dias <= 30:
+        return "16-30 dias"
+    return "30+ dias"
+
+
+def _classificar_aging_linha(linha: pd.Series) -> str:
+    if int(linha["Saldo_Retido"]) <= 0:
+        return "Sem pendência"
+    if pd.isna(linha["Data_Entrada"]):
+        return "Data não informada"
+    return _classificar_aging(int(linha["Dias_Retido"]))

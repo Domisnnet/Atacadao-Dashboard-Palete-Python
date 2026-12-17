@@ -1,54 +1,31 @@
 import streamlit as st
 
-# 📊 KPI — Cards no estilo do Conceito
-def render_kpi_cards(df_filtrado) -> None:
-  """Renderiza os 4 KPIs do Conceito."""
-  total_recebido = int(df_filtrado["Qtd_Recebida"].sum())
-  total_devolvido = int(df_filtrado["Qtd_Devolvida"].sum())
-  saldo_retido = int(df_filtrado["Saldo_Retido"].sum())
-  taxa = (total_devolvido / total_recebido * 100) if total_recebido > 0 else 0
+from src.metrics import calcular_kpis
 
-  kpi_html = ""
-  kpi_html += '<div class="pi-kpi-grid">'
-  kpi_html += '<div class="pi-kpi-card pi-kpi-blue">'
-  kpi_html += '<div class="pi-kpi-top">'
-  kpi_html += '<div class="pi-kpi-icon pi-kpi-icon-blue">📦</div>'
-  kpi_html += "<div>"
-  kpi_html += '<div class="pi-kpi-label">Total Recebido</div>'
-  kpi_html += f'<div class="pi-kpi-value">{total_recebido:,}</div>'
-  kpi_html += '<div class="pi-kpi-sub">Paletes de Entrada</div>'
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += '<div class="pi-kpi-card pi-kpi-green">'
-  kpi_html += '<div class="pi-kpi-top">'
-  kpi_html += '<div class="pi-kpi-icon pi-kpi-icon-green">✅</div>'
-  kpi_html += "<div>"
-  kpi_html += '<div class="pi-kpi-label">Total Devolvido</div>'
-  kpi_html += f'<div class="pi-kpi-value">{total_devolvido:,}</div>'
-  kpi_html += '<div class="pi-kpi-sub">Paletes Devolvidos</div>'
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += '<div class="pi-kpi-card pi-kpi-orange">'
-  kpi_html += '<div class="pi-kpi-top">'
-  kpi_html += '<div class="pi-kpi-icon pi-kpi-icon-orange">⚠</div>'
-  kpi_html += "<div>"
-  kpi_html += '<div class="pi-kpi-label">Saldo Retido</div>'
-  kpi_html += f'<div class="pi-kpi-value">{saldo_retido:,}</div>'
-  kpi_html += '<div class="pi-kpi-sub">Paletes Pendentes</div>'
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += '<div class="pi-kpi-card pi-kpi-purple">'
-  kpi_html += '<div class="pi-kpi-top">'
-  kpi_html += '<div class="pi-kpi-icon pi-kpi-icon-purple">%</div>'
-  kpi_html += "<div>"
-  kpi_html += '<div class="pi-kpi-label">Taxa de Devolução</div>'
-  kpi_html += f'<div class="pi-kpi-value">{taxa:.1f}%</div>'
-  kpi_html += '<div class="pi-kpi-sub">Eficiência Operacional</div>'
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  kpi_html += "</div>"
-  st.markdown(kpi_html, unsafe_allow_html=True)
+
+def _formatar_inteiro(valor: int) -> str:
+    return f"{valor:,}".replace(",", ".")
+
+
+def render_kpi_cards(df_filtrado) -> None:
+    """Renderiza os quatro KPIs principais da visão executiva."""
+    kpis = calcular_kpis(df_filtrado)
+    cards = [
+        ("pi-kpi-blue", "pi-kpi-icon-blue", "📦", "Total Recebido", _formatar_inteiro(kpis["total_recebido"]), "Paletes de entrada"),
+        ("pi-kpi-green", "pi-kpi-icon-green", "✓", "Total Devolvido", _formatar_inteiro(kpis["total_devolvido"]), "Paletes devolvidos"),
+        ("pi-kpi-orange", "pi-kpi-icon-orange", "⚠", "Saldo Retido", _formatar_inteiro(kpis["saldo_retido"]), "Paletes pendentes"),
+        ("pi-kpi-purple", "pi-kpi-icon-purple", "%", "Taxa de Devolução", f'{kpis["taxa_devolucao"]:.1f}%'.replace(".", ","), "Devolvido ÷ recebido"),
+    ]
+
+    # 📊 KPI — Cards alinhados à identidade visual do conceito
+    html = ['<div class="pi-kpi-grid">']
+    for card_class, icon_class, icon, label, value, description in cards:
+        html.append(
+            f'<div class="pi-kpi-card {card_class}">'
+            f'<div class="pi-kpi-top"><div class="pi-kpi-icon {icon_class}">{icon}</div>'
+            f'<div class="pi-kpi-copy"><div class="pi-kpi-label">{label}</div>'
+            f'<div class="pi-kpi-value">{value}</div>'
+            f'<div class="pi-kpi-sub">{description}</div></div></div></div>'
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)

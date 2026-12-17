@@ -1,54 +1,85 @@
-import streamlit as st
-import os
-import sys
 from datetime import datetime
+from pathlib import Path
+import sys
 
-# ⚙ CONFIG — Configurações do Projeto
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, BASE_DIR)
+import pandas as pd
+import streamlit as st
 
-from src.etl import processar_dados
+# ⚙️ CONFIG — Caminhos absolutos e inicialização do projeto
+BASE_DIR = Path(__file__).resolve().parents[1]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from app.components.filters import render_operational_filters
 from app.components.header import render_header
 from app.components.sidebar import render_sidebar
-from app.views import overview, suppliers, pallets, traceability, aging, finance, accuracy, audit
+from app.views import accuracy, aging, audit, finance, overview, pallets, suppliers, traceability
+from src.etl import processar_dados
 
-# 🖥 PAGE — Configuração da Página
+# 🖥️ PAGE — Configuração global da aplicação
 st.set_page_config(
-  page_title="Pallet Intelligence - Atacadão", page_icon="📦", layout="wide"
+    page_title="Pallet Intelligence | Atacadão",
+    page_icon="📦",
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
-# 🎨 STYLES — Carregamento do CSS
-caminho_css = os.path.join(BASE_DIR, "assets", "styles", "dashboard.css")
-with open(caminho_css, "r", encoding="utf-8") as arquivo:
-  css = arquivo.read()
-st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
-# 📂 DATA — Carregamento dos Dados
-caminho_csv = os.path.join(BASE_DIR, "data", "raw", "dados_palete.csv")
-df = processar_dados(caminho_csv)
+def _carregar_css(caminho_css: Path) -> None:
+    """Carrega a folha de estilos principal da aplicação."""
+    if not caminho_css.is_file():
+        raise FileNotFoundError(f"Arquivo CSS não encontrado: {caminho_css}")
+    css = caminho_css.read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
-# 🧭 SIDEBAR — Barra Lateral e Filtros
-filtros = render_sidebar(
-  fornecedores=sorted(df["Fornecedor"].dropna().unique().tolist()),
-  tipos_palete=sorted(df["Tipo_Palete"].dropna().unique().tolist())
-)
 
-df_filtrado = df[
-  (df["Tipo_Palete"].isin(filtros["tipos_palete"])) & (df["Fornecedor"].isin(filtros["fornecedores"]))
-]
+def _filtrar_dataframe(df, filtros: dict):
+    """Aplica os filtros escolhidos na área operacional."""
+    mascara = df["Fornecedor"].isin(filtros["fornecedores"])
+    mascara &= df["Tipo_Palete"].isin(filtros["tipos_palete"])
+    return df.loc[mascara].copy()
 
-# 🏢 HEADER — Cabeçalho Executivo
-render_header(
-  data_atualizacao=datetime.now().strftime("%d/%m/%Y às %H:%M"), status="SISTEMA OPERACIONAL"
-)
 
-# 🧭 ROUTER — Roteamento das Páginas
-pagina = filtros["pagina"]
-if pagina == "Visão Executiva": overview.render(df_filtrado)
-elif pagina == "Fornecedores": suppliers.render(df_filtrado)
-elif pagina == "PBR x CHEP": pallets.render(df_filtrado)
-elif pagina == "Rastreabilidade": traceability.render(df_filtrado)
-elif pagina == "Aging de Pendências": aging.render(df_filtrado)
-elif pagina == "Financeiro": finance.render(df_filtrado)
-elif pagina == "Acuracidade": accuracy.render(df_filtrado)
-elif pagina == "Auditoria": audit.render(df_filtrado)
+# 🎨 STYLES — Carregamento da identidade visual
+try:
+    _carregar_css(BASE_DIR / "assets" / "styles" / "dashboard.css")
+except OSError as erro:
+    st.error(f"Não foi possível carregar o estilo do dashboard: {erro}")
+    st.stop()
+
+# 📂 DATA — Extração e transformação da base CSV
+CAMINHO_CSV = BASE_DIR / "data" / "raw" / "dados_palete.csv"
+try:
+    df = processar_dados(CAMINHO_CSV)
+except (OSError, ValueError, pd.errors.ParserError) as erro:
+    st.error(f"Falha ao carregar os dados operacionais: {erro}")
+    st.stop()
+
+# 🧭 SIDEBAR — Navegação institucional
+menu = render_sidebar()
+
+# 🏢 HEADER — Data real de modificação do arquivo de dados
+atualizacao = datetime.fromtimestamp(CAMINHO_CSV.stat().st_mtime).strftime("%d/%m/%Y às %H:%M")
+render_header(data_atualizacao=atualizacao, status="SISTEMA OPERACIONAL")
+
+# 🎛️ FILTERS — Seleções operacionais fora da navegação lateral
+filtros = render_operational_filters(df)
+df_filtrado = _filtrar_dataframe(df, filtros)
+
+# 🧭 ROUTER — Encaminhamento para a página selecionada
+pagina = menu["pagina"]
+paginas = {
+    "Visão Executiva": overview.render,
+    "Fornecedores": suppliers.render,
+    "PBR x CHEP": pallets.render,
+    "Rastreabilidade": traceability.render,
+    "Aging de Pendências": aging.render,
+    "Financeiro": finance.render,
+    "Acuracidade": accuracy.render,
+    "Auditoria": audit.render,
+}
+
+if df_filtrado.empty:
+    st.info("Nenhum registro corresponde aos filtros selecionados. Ajuste os filtros para visualizar os indicadores.")
+else:
+    paginas[pagina](df_filtrado)
