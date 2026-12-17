@@ -1,8 +1,8 @@
 /* =========================
-  🎨 DESIGN TOKENS — Variáveis centrais da identidade visual
+  🎨 DESIGN TOKENS
 ========================= */
 :root {
-  /* 🌌 BACKGROUNDS — Camadas de fundo */
+  /* 🌌 BACKGROUNDS */
   --pi-bg-primary: #061426;
   --pi-bg-secondary: #091B30;
   --pi-bg-sidebar: #041326;
@@ -10,41 +10,41 @@
   --pi-bg-card-hover: #102641;
   --pi-bg-surface: #0E223A;
 
-  /* 🏷️ BRAND — Cores institucionais e de marca */
+  /* 🏷️ BRAND */
   --pi-blue: #087DEB;
   --pi-blue-dark: #075BB4;
   --pi-blue-light: #19A7FF;
   --pi-cyan: #19C8E8;
 
-  /* 🎯 ACCENTS — Cores semânticas de destaque */
+  /* 🎯 ACCENTS */
   --pi-orange: #FF8500;
   --pi-gold: #D9A52E;
   --pi-green: #27D978;
   --pi-purple: #8A48F5;
   --pi-red: #EF4444;
 
-  /* ✍️ TEXT — Hierarquia tipográfica */
+  /* ✍️ TEXT */
   --pi-text-primary: #EAF2FF;
   --pi-text-secondary: #A8B9CE;
   --pi-text-muted: #71869F;
 
-  /* 📐 BORDERS — Contornos e divisórias */
+  /* 📐 BORDERS */
   --pi-border: rgba(65, 139, 207, 0.30);
   --pi-border-active: rgba(8, 125, 235, 0.65);
 
-  /* ✨ EFFECTS — Sombras e brilhos */
+  /* ✨ EFFECTS */
   --pi-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
   --pi-glow-blue: 0 0 18px rgba(8, 125, 235, 0.22);
   --pi-glow-orange: 0 0 18px rgba(255, 133, 0, 0.20);
 
-  /* 🔲 RADIUS — Arredondamentos */
+  /* 🔲 RADIUS */
   --pi-radius-sm: 8px;
   --pi-radius-md: 12px;
   --pi-radius-lg: 16px;
 }
 
 /* =========================
-  🌐 GLOBAL — Estrutura e superfícies da aplicação
+  🌐 GLOBAL
 ========================= */
 html,
 body,
@@ -59,9 +59,8 @@ body,
 }
 
 [data-testid="stAppViewContainer"] > .main {
-  background:
-    radial-gradient(ellipse at 72% 0%, rgba(8, 125, 235, 0.075), transparent 44%),
-    var(--pi-bg-primary);
+  background: radial-gradient(ellipse at 72% 0%, rgba(8, 125, 235, 0.075), 
+  transparent 44%), var(--pi-bg-primary);
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -75,7 +74,7 @@ body,
 }
 
 /* =========================
-  ✍️ TYPOGRAPHY — Hierarquia de títulos e textos
+  ✍️ TYPOGRAPHY
 ========================= */
 h1,
 h2,
@@ -95,224 +94,7 @@ h3 { font-size: 1.08rem !important; }
 }
 
 /* =========================
-  🧭 SIDEBAR — Navegação lateral institucional
-========================= */
-section[data-testid="stSidebar"] {
-  width: 230px !important;
-  min-width: 230px !important;
-  background: linear-gradient(180deg, #041326 0%, #071B32 62%, #061426 100%);
-  border-right: 1px solid var(--pi-border);
-}
-
-section[data-testid="stSidebar"] > div {
-  width: 230px !important;
-  background: transparent;
-}
-
-[data-testid="stSidebarContent"] {
-  padding: 0.8rem 0.78rem 0.6rem;
-}
-
-[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
-  min-height: calc(100vh - 1.4rem);
-  display: flex;
-  flex-direction: column;
-}
-
-[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.pi-sidebar-footer) {
-  margin-top: auto;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-  width: 100%;
-  min-height: 38px;
-  padding: 8px 10px;
-  border: 1px solid transparent;
-  border-radius: var(--pi-radius-sm);
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label p {
-  color: var(--pi-text-secondary) !important;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.25;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-  background: linear-gradient(100deg, var(--pi-blue) 0%, var(--pi-blue-dark) 100%);
-  border-color: var(--pi-blue-light);
-  box-shadow: var(--pi-glow-blue);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
-  color: #FFFFFF !important;
-  font-weight: 800;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-  background: rgba(8, 125, 235, 0.13);
-  border-color: var(--pi-border-active);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] > label {
-  display: none;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
-  display: none !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label > div:last-child {
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-}
-
-/* =========================
-  🏷️ SIDEBAR BRAND — Logotipo e assinatura do produto
-========================= */
-.pi-sidebar-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px 3px 18px;
-  margin-bottom: 15px;
-  text-align: center;
-  border-bottom: 1px solid var(--pi-border);
-}
-
-.pi-sidebar-logo {
-  display: block;
-  width: 158px;
-  max-width: 100%;
-  height: auto;
-  margin-bottom: 13px;
-}
-
-.pi-sidebar-title {
-  color: var(--pi-text-primary);
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.45px;
-  line-height: 1.2;
-}
-
-.pi-sidebar-caption {
-  margin-top: 7px;
-  color: var(--pi-text-muted);
-  font-size: 10px;
-  line-height: 1.45;
-  letter-spacing: 0.25px;
-}
-
-/* =========================
-  🧰 SIDEBAR FOOTER — Tecnologias e slogan institucional
-========================= */
-.pi-sidebar-footer {
-  padding-top: 13px;
-  border-top: 1px solid var(--pi-border);
-}
-
-.pi-sidebar-tech {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  background: rgba(8, 125, 235, 0.075);
-  border: 1px solid var(--pi-border);
-  border-radius: var(--pi-radius-md);
-}
-
-.pi-sidebar-python {
-  flex: 0 0 auto;
-  font-size: 27px;
-  line-height: 1;
-}
-
-.pi-sidebar-tech-content {
-  min-width: 0;
-}
-
-.pi-sidebar-tech-content strong {
-  display: block;
-  color: var(--pi-text-secondary);
-  font-size: 9px;
-  letter-spacing: 0.8px;
-}
-
-.pi-sidebar-tech-content span {
-  display: block;
-  margin-top: 3px;
-  color: var(--pi-text-muted);
-  font-size: 9px;
-  line-height: 1.5;
-}
-
-.pi-sidebar-slogan {
-  margin: 13px 2px 12px;
-  color: var(--pi-text-secondary);
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1.45;
-}
-
-.pi-sidebar-slogan strong {
-  color: var(--pi-gold);
-  font-weight: 850;
-}
-
-/* =========================
-  🖼️ SIDEBAR IMAGE — Fotografia institucional e curva de destaque
-========================= */
-.pi-sidebar-image-wrap {
-  position: relative;
-  width: calc(100% + 1.56rem);
-  height: 142px;
-  margin: 0 -0.78rem -0.6rem;
-  overflow: hidden;
-  background: var(--pi-bg-secondary);
-}
-
-.pi-sidebar-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 56%;
-  opacity: 0.88;
-}
-
-.pi-sidebar-image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(4, 19, 38, 0.05), rgba(4, 19, 38, 0.52));
-  pointer-events: none;
-}
-
-.pi-sidebar-image-wrap::before {
-  position: absolute;
-  z-index: 2;
-  top: -32px;
-  left: -18%;
-  width: 136%;
-  height: 82px;
-  border-bottom: 2px solid var(--pi-orange);
-  border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(255, 133, 0, 0.25);
-  content: "";
-  transform: rotate(-7deg);
-  pointer-events: none;
-}
-
-/* =========================
-  🏢 CUSTOM HEADER — Cabeçalho executivo
+  🏢 CUSTOM HEADER
 ========================= */
 .pi-header {
   display: flex;
@@ -323,7 +105,7 @@ section[data-testid="stSidebar"] > div {
   padding: 17px 23px;
   margin-bottom: 17px;
   background: linear-gradient(110deg, #041326 0%, #0A2039 100%);
-  border: 1px solid var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-bottom: 2px solid var(--pi-orange);
   border-radius: var(--pi-radius-md);
   box-shadow: var(--pi-shadow-card);
@@ -375,7 +157,7 @@ section[data-testid="stSidebar"] > div {
   padding: 8px 13px;
   color: var(--pi-green);
   background: rgba(39, 217, 120, 0.085);
-  border: 1px solid rgba(39, 217, 120, 0.32);
+  border: 2px solid rgba(39, 217, 120, 0.32);
   border-radius: 30px;
   font-size: 10px;
   font-weight: 800;
@@ -392,7 +174,168 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  🎛️ OPERATIONAL FILTERS — Filtros na área principal
+  🧭 SIDEBAR
+========================= */
+section[data-testid="stSidebar"] {
+  width: 230px !important;
+  min-width: 230px !important;
+  background: linear-gradient(180deg, #041326 0%, #071B32 62%, #061426 100%);
+  border-right: 2px solid var(--pi-border);
+}
+
+section[data-testid="stSidebar"] > div {
+  width: 230px !important;
+  background: transparent;
+}
+
+[data-testid="stSidebarContent"] {
+  padding: 0.8rem 0.78rem 0.6rem;
+}
+
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
+  min-height: calc(100vh - 1.4rem);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.pi-sidebar-footer) {
+  margin-top: auto;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--pi-radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+  color: var(--pi-text-secondary) !important;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+  background: linear-gradient(100deg, var(--pi-blue) 0%, var(--pi-blue-dark) 100%);
+  border-color: var(--pi-blue-light);
+  box-shadow: var(--pi-glow-blue);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
+  color: #FFFFFF !important;
+  font-weight: 800;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+  background: rgba(8, 125, 235, 0.13);
+  border-color: var(--pi-border-active);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] > label {
+  display: none;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+  display: none !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:last-child {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* =========================
+  🏷️ SIDEBAR BRAND
+========================= */
+.pi-sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 3px 18px;
+  margin-bottom: 15px;
+  text-align: center;
+  border-bottom: 2px solid var(--pi-border);
+}
+
+.pi-sidebar-logo {
+  display: block;
+  width: 158px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 13px;
+}
+
+.pi-sidebar-title {
+  color: var(--pi-text-primary);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.45px;
+  line-height: 1.2;
+}
+
+.pi-sidebar-caption {
+  margin-top: 7px;
+  color: var(--pi-text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: 0.25px;
+}
+
+/* =========================
+  🖼️ SIDEBAR IMAGE
+========================= */
+.pi-sidebar-image-wrap {
+  position: relative;
+  width: calc(100% + 1.56rem);
+  height: 142px;
+  margin: 0 -0.78rem -0.6rem;
+  overflow: hidden;
+  background: var(--pi-bg-secondary);
+}
+
+.pi-sidebar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+  opacity: 0.88;
+}
+
+.pi-sidebar-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 19, 38, 0.05), rgba(4, 19, 38, 0.52));
+  pointer-events: none;
+}
+
+.pi-sidebar-image-wrap::before {
+  position: absolute;
+  z-index: 2;
+  top: -32px;
+  left: -18%;
+  width: 136%;
+  height: 82px;
+  border-bottom: 2px solid var(--pi-orange);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(255, 133, 0, 0.25);
+  content: "";
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+/* =========================
+  🎛️ OPERATIONAL FILTERS
 ========================= */
 .pi-filter-heading {
   margin: 3px 0 8px 2px;
@@ -409,14 +352,14 @@ section[data-testid="stSidebar"] > div {
   padding: 10px 13px;
   color: var(--pi-text-muted);
   background: rgba(14, 34, 58, 0.62);
-  border: 1px solid var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-radius: var(--pi-radius-sm);
   font-size: 11px;
   line-height: 1.45;
 }
 
 /* =========================
-  🎛️ STREAMLIT INPUTS — Campos e seletores
+  🎛️ STREAMLIT INPUTS
 ========================= */
 [data-baseweb="select"] > div,
 [data-baseweb="input"] > div {
@@ -446,12 +389,12 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  🖱️ BUTTONS — Botões e estados interativos
+  🖱️ BUTTONS
 ========================= */
 .stButton > button {
   color: #FFFFFF;
   background: linear-gradient(135deg, var(--pi-blue), var(--pi-blue-dark));
-  border: 1px solid var(--pi-border-active);
+  border: 2px solid var(--pi-border-active);
   border-radius: var(--pi-radius-sm);
   font-weight: 700;
   transition: all 0.22s ease;
@@ -466,18 +409,18 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  🃏 NATIVE CARDS — Containers e superfícies analíticas
+  🃏 NATIVE CARDS
 ========================= */
 [data-testid="stVerticalBlockBorderWrapper"] {
   padding: 9px 8px;
   background: linear-gradient(180deg, #0B1D33 0%, #091B30 100%);
-  border: 1px solid var(--pi-border) !important;
+  border: 2px solid var(--pi-border) !important;
   border-radius: var(--pi-radius-lg) !important;
   box-shadow: var(--pi-shadow-card);
 }
 
 /* =========================
-  📊 KPI GRID — Cards de indicadores
+  📊 KPI GRID
 ========================= */
 .pi-kpi-grid {
   display: grid;
@@ -492,7 +435,7 @@ section[data-testid="stSidebar"] > div {
   padding: 17px 15px;
   overflow: hidden;
   background: linear-gradient(180deg, #0B1D33, #091B30);
-  border: 1px solid var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-radius: var(--pi-radius-lg);
   box-shadow: var(--pi-shadow-card);
 }
@@ -558,12 +501,12 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  📊 METRICS AND TABLES — Componentes nativos de dados
+  📊 METRICS AND TABLES
 ========================= */
 [data-testid="stMetric"] {
   padding: 13px;
   background: var(--pi-bg-card);
-  border: 1px solid var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-radius: var(--pi-radius-md);
   box-shadow: var(--pi-shadow-card);
 }
@@ -581,7 +524,7 @@ section[data-testid="stSidebar"] > div {
 [data-testid="stDataFrame"] {
   overflow: hidden;
   background: var(--pi-bg-card);
-  border: 1px solid var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-radius: var(--pi-radius-md);
 }
 
@@ -600,81 +543,97 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  ➖ DIVIDERS — Separadores discretos
+  ➖ DIVIDERS
 ========================= */
-hr {
-  border-color: var(--pi-border) !important;
+hr { border-color: var(--pi-border) !important; }
+
+/* =========================
+  📜 SCROLLBAR
+========================= */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--pi-bg-primary); }
+::-webkit-scrollbar-thumb { background: #244665; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pi-blue); }
+
+
+/* =========================
+  🧰 SIDEBAR FOOTER 
+========================= */
+.pi-sidebar-footer {
+  padding-top: 13px;
+  border-top: 2px solid var(--pi-border);
+}
+
+.pi-sidebar-tech {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(8, 125, 235, 0.075);
+  border: 2px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+}
+
+.pi-sidebar-python {
+  display: block;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pi-sidebar-tech-content {
+  min-width: 0;
+}
+
+.pi-sidebar-tech-content strong {
+  display: block;
+  color: var(--pi-text-secondary);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+.pi-sidebar-tech-content span {
+  display: block;
+  margin-top: 3px;
+  color: var(--pi-text-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.pi-sidebar-slogan {
+  margin: 13px 2px 12px;
+  color: var(--pi-text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.pi-sidebar-slogan strong {
+  color: var(--pi-gold);
+  font-weight: 850;
 }
 
 /* =========================
-  📜 SCROLLBAR — Rolagem da interface
-========================= */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--pi-bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #244665;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--pi-blue);
-}
-
-/* =========================
-  📱 RESPONSIVENESS — Adaptação a telas menores
+  📱 RESPONSIVENESS
 ========================= */
 @media (max-width: 1250px) {
-  .pi-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .pi-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
-  .pi-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .pi-header-title {
-    font-size: 19px;
-  }
-
-  .pi-filter-note {
-    min-height: 48px;
-  }
+  .pi-header { align-items: flex-start; flex-direction: column; }
+  .pi-header-title { font-size: 19px; }
+  .pi-filter-note { min-height: 48px; }
 }
 
 @media (max-width: 600px) {
-  [data-testid="stMainBlockContainer"] {
-    padding: 1rem 0.8rem 1.5rem;
-  }
-
-  .pi-kpi-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pi-header {
-    padding: 15px;
-  }
-
-  .pi-header-icon {
-    width: 36px;
-    height: 36px;
-    font-size: 29px;
-  }
-
-  .pi-header-title {
-    font-size: 17px;
-  }
-
-  .pi-system-status {
-    font-size: 9px;
-  }
+  [data-testid="stMainBlockContainer"] { padding: 1rem 0.8rem 1.5rem; }
+  .pi-kpi-grid { grid-template-columns: 1fr; }
+  .pi-header { padding: 15px; }
+  .pi-header-icon { width: 36px; height: 36px; font-size: 29px; }
+  .pi-header-title { font-size: 17px; }
+  .pi-system-status { font-size: 9px; }
 }

@@ -26,6 +26,7 @@ def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[l
   diretorio_assets = (Path(__file__).resolve().parents[2] / "assets" / "images")
   logo_base64 = _arquivo_base64(diretorio_assets / "atacadao-logo.svg")
   imagem_base64 = _arquivo_base64(diretorio_assets / "atacadao.jpg")
+  python_base64 = _arquivo_base64(diretorio_assets / "python-logo.svg")
 
   # 🏷️ BRAND — Identidade institucional e título do produto
   if logo_base64:
@@ -55,14 +56,25 @@ def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[l
   # 🧰 FOOTER — Tecnologias e assinatura institucional
   footer_html = """
     <div class="pi-sidebar-footer">
-      <div class="pi-sidebar-tech">
-        <div class="pi-sidebar-python">🐍</div>
-        <div class="pi-sidebar-tech-content">
-          <strong>POWERED BY</strong>
-          <span>Python • Pandas<br/>Plotly • Streamlit</span>
-        </div>
+    <div class="pi-sidebar-tech">
+  """
+  if python_base64:
+    footer_html += f"""
+      <img
+        class="pi-sidebar-python"
+        src="data:image/svg+xml;base64,{python_base64}"
+        alt="Python"
+      />
+    """
+  footer_html += """
+      <div class="pi-sidebar-tech-content">
+        <strong>POWERED BY</strong>
+        <span>Python • Pandas<br/>Plotly • Streamlit</span>
       </div>
-      <div class="pi-sidebar-slogan">Mais controle.<br/><strong>Mais resultados.</strong>
+    </div>
+    <div class="pi-sidebar-slogan">
+      Mais controle.<br/>
+      <strong>Mais resultados.</strong>
     </div>
   """
 

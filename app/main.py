@@ -19,7 +19,6 @@ st.set_page_config(
   page_icon="📦", layout="wide", initial_sidebar_state="expanded"
 )
 
-
 def _carregar_css(caminho_css: Path) -> None:
   """Carrega a folha de estilos principal da aplicação."""
   if not caminho_css.is_file(): raise FileNotFoundError(f"Arquivo CSS não encontrado: {caminho_css}")
@@ -34,9 +33,12 @@ def _filtrar_dataframe(df, filtros: dict):
 
 
 # 🎨 STYLES — Carregamento da identidade visual
-try: _carregar_css(BASE_DIR / "assets" / "styles" / "dashboard.css")
-except OSError as erro: st.error(f"Não foi possível carregar o estilo do dashboard: {erro}")
-st.stop()
+try:
+  _carregar_css(BASE_DIR / "assets" / "styles" / "dashboard.css")
+
+except OSError as erro: 
+  st.error(f"Não foi possível carregar o estilo do dashboard: {erro}")
+  st.stop()
 
 # 📂 DATA — Extração e transformação da base CSV
 CAMINHO_CSV = BASE_DIR / "data" / "raw" / "dados_palete.csv"
