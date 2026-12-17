@@ -62,10 +62,8 @@ def render_sidebar(fornecedores: Optional[list] = None, tipos_palete: Optional[l
           <span>Python • Pandas<br/>Plotly • Streamlit</span>
         </div>
       </div>
-      <div class="pi-sidebar-slogan">
-        Mais controle.<br/>
-        <strong>Mais resultados.</strong>
-      </div>
+      <div class="pi-sidebar-slogan">Mais controle.<br/><strong>Mais resultados.</strong>
+    </div>
   """
 
   # 🏢 INSTITUTIONAL IMAGE — Fotografia do Atacadão
