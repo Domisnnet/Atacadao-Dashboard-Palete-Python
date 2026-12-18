@@ -43,7 +43,7 @@ def render_sidebar(fornecedores: Optional[list] = None , tipos_palete: Optional[
         </div>
       </div>
     """
-  else: st.sidebar.warning("Logotipo Atacadão não encontrado em assets/images.")
+  else: st.sidebar.warning("Logotipo Atacadão não Encontrado.")
   st.sidebar.markdown(brand_html , unsafe_allow_html=True)
 
   # 🧭 NAVIGATION — Menu principal
@@ -79,8 +79,9 @@ def render_sidebar(fornecedores: Optional[list] = None , tipos_palete: Optional[
   # 🏷️ SLOGAN — Assinatura institucional
   footer_html += (
     '<div class="pi-sidebar-slogan">'
-    'Mais controle.<br/>'
-    '<strong>Mais resultados.</strong>'
+    'Mais Inteligência.<br/>'
+    'Mais Controle.<br/>'
+    '<strong>Mais Resultados.</strong>'
     '</div>'
   )
 
