@@ -14,6 +14,6 @@ def render_operational_filters(df):
   return {
     "periodo": periodo,
     "fornecedores": fornecedores if fornecedor == "Todos Fornecedores" else [fornecedor],
-    "tipos_palete": tipos if tipo == "PBR + CHEP" else [tipo],
+    "tipos_palete": tipos if tipo == "PBR + CHEP" else [tipo]
   }
   

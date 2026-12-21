@@ -7,7 +7,7 @@ from app.components.filters import render_operational_filters
 def render_header(df, data_atualizacao: Optional[str] = None) -> dict:
   """Renderiza a barra única do Conceito e devolve os filtros."""
   atualizacao = escape(str(data_atualizacao)) if data_atualizacao else "--"
-  col_marca, col_status, col_filtros, col_data = st.columns([3.2, 1.4, 3.4, 1.5])
+  col_marca, col_status, col_filtros, col_data = st.columns([3.4, 1.4, 3.6, 1.4])
   with col_marca:
     header_html = ""
     header_html += '<div class="pi-header-brand">'

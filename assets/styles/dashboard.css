@@ -2,7 +2,6 @@
   🎨 DESIGN TOKENS
 ========================= */
 :root {
-  /* 🌌 BACKGROUNDS */
   --pi-bg-primary: #061426;
   --pi-bg-secondary: #091B30;
   --pi-bg-sidebar: #041326;
@@ -10,37 +9,33 @@
   --pi-bg-card-hover: #102641;
   --pi-bg-surface: #0E223A;
 
-  /* 🏷️ BRAND */
   --pi-blue: #087DEB;
   --pi-blue-dark: #075BB4;
   --pi-blue-light: #19A7FF;
   --pi-cyan: #19C8E8;
 
-  /* 🎯 ACCENTS */
   --pi-orange: #FF8500;
   --pi-gold: #D9A52E;
   --pi-green: #27D978;
   --pi-purple: #8A48F5;
   --pi-red: #EF4444;
 
-  /* ✍️ TEXT */
   --pi-text-primary: #EAF2FF;
   --pi-text-secondary: #A8B9CE;
   --pi-text-muted: #71869F;
 
-  /* 📐 BORDERS */
   --pi-border: rgba(65, 139, 207, 0.30);
   --pi-border-active: rgba(8, 125, 235, 0.65);
 
-  /* ✨ EFFECTS */
   --pi-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
   --pi-glow-blue: 0 0 18px rgba(8, 125, 235, 0.22);
-  --pi-glow-orange: 0 0 18px rgba(255, 133, 0, 0.20);
 
-  /* 🔲 RADIUS */
   --pi-radius-sm: 8px;
   --pi-radius-md: 12px;
   --pi-radius-lg: 16px;
+
+  --pi-sidebar-width: 230px;
+  --pi-sidebar-pad: 18px;
 }
 
 /* =========================
@@ -54,18 +49,14 @@ body,
   font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-[data-testid="stHeader"] {
-  background: transparent;
-}
-
 [data-testid="stAppViewContainer"] > .main {
-  background: radial-gradient(ellipse at 72% 0%, rgba(8, 125, 235, 0.075), 
-  transparent 44%), var(--pi-bg-primary);
+  background: radial-gradient(ellipse at 72% 0%, rgba(8, 125, 235, 0.075),
+    transparent 44%), var(--pi-bg-primary);
 }
 
 [data-testid="stMainBlockContainer"] {
   max-width: 100%;
-  padding: 1.45rem 1.7rem 2.2rem;
+  padding: 0.9rem 1.7rem 2.2rem;
 }
 
 [data-testid="stAppViewContainer"] p,
@@ -73,13 +64,23 @@ body,
   color: inherit;
 }
 
+[data-testid="stToolbarActions"],
+[data-testid="stAppDeployButton"] {
+  display: none !important;
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+hr {
+  border-color: var(--pi-border) !important;
+}
+
 /* =========================
-  ✍️ TYPOGRAPHY
+  ✍ TYPOGRAPHY
 ========================= */
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   color: var(--pi-text-primary) !important;
   font-weight: 750 !important;
   letter-spacing: -0.35px;
@@ -94,65 +95,67 @@ h3 { font-size: 1.08rem !important; }
 }
 
 /* =========================
-  🏢 CUSTOM HEADER
+  🏢 HEADER
 ========================= */
-.pi-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 110px;
-  min-width: 100%;
-  padding: 0 20px;
-  margin-bottom: 17px;
+.st-key-pi-header-bar {
+  padding: 14px 18px;
+  margin-bottom: 16px;
   background: linear-gradient(110deg, #041326 0%, #0A2039 100%);
   border: 2px solid var(--pi-border);
   border-bottom: 2px solid var(--pi-orange);
+  border-radius: var(--pi-radius-md);
   box-shadow: var(--pi-shadow-card);
+}
+
+.st-key-pi-header-bar [data-testid="stHorizontalBlock"] {
+  align-items: center;
 }
 
 .pi-header-brand {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
 }
 
 .pi-header-icon {
   display: flex;
+  flex: 0 0 44px;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   color: var(--pi-orange);
-  font-size: 37px;
-  font-weight: 800;
+}
+
+.pi-header-icon svg {
+  width: 42px;
+  height: 42px;
 }
 
 .pi-header-title {
   color: var(--pi-text-primary);
-  font-size: 23px;
+  font-size: 20px;
   font-weight: 900;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .pi-header-subtitle {
   margin-top: 4px;
   color: var(--pi-text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
-  letter-spacing: 0.55px;
-}
-
-.pi-header-updated {
-  margin-top: 6px;
-  color: var(--pi-text-muted);
-  font-size: 10px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
 .pi-system-status {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: 100%;
   padding: 8px 13px;
   color: var(--pi-green);
   background: rgba(39, 217, 120, 0.085);
@@ -172,157 +175,35 @@ h3 { font-size: 1.08rem !important; }
   box-shadow: 0 0 9px var(--pi-green);
 }
 
-/* =========================
-  🧭 SIDEBAR
-========================= */
-section[data-testid="stSidebar"] {
-  width: 230px !important;
-  min-width: 230px !important;
-  background: linear-gradient(180deg, #041326 0%, #071B32 62%, #061426 100%);
-  border-right: 2px solid var(--pi-border);
+.pi-header-updated {
+  color: var(--pi-text-muted);
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
 }
 
-section[data-testid="stSidebar"] > div {
-  width: 230px !important;
-  background: transparent;
+.pi-header-updated span {
+  display: block;
 }
 
-[data-testid="stSidebarContent"] {
-  padding: 0.8rem 0.78rem 0.6rem;
-}
-
-[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
-  min-height: calc(100vh - 1.4rem);
-  display: flex;
-  flex-direction: column;
-}
-
-[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.pi-sidebar-footer) {
-  margin-top: auto;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-  width: 100%;
-  min-height: 38px;
-  padding: 8px 10px;
-  border: 2px solid transparent;
-  border-radius: var(--pi-radius-sm);
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label p {
-  color: var(--pi-text-secondary) !important;
+.pi-header-updated strong {
+  color: var(--pi-text-primary);
   font-size: 12px;
-  font-weight: 650;
-  line-height: 1.25;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-  background: linear-gradient(100deg, var(--pi-blue) 0%, var(--pi-blue-dark) 100%);
-  border-color: var(--pi-blue-light);
-  box-shadow: var(--pi-glow-blue);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
-  color: #FFFFFF !important;
   font-weight: 800;
 }
 
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-  background: rgba(8, 125, 235, 0.13);
-  border-color: var(--pi-border-active);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] > label {
-  display: none;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+/* =========================
+  🎛 STREAMLIT INPUTS
+========================= */
+[data-testid="stSelectbox"] label {
   display: none !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stRadio"] label > div:last-child {
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-}
-
-/* =========================
-  🏷️ SIDEBAR BRAND
-========================= */
-.pi-sidebar-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2px 10px;
-  margin-bottom: 20px;
-  text-align: center;
-  border-bottom: 2px solid var(--pi-border);
-}
-
-.pi-sidebar-logo {
-  display: block;
-  width: 160px;
-  max-width: 100%;
-  height: auto;
-  margin-top: -65px;
-  margin-bottom: 13px;
-}
-
-.pi-sidebar-title {
-  color: var(--pi-text-primary);
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.45px;
-  line-height: 1.2;
-}
-
-.pi-sidebar-caption {
-  margin-top: 7px;
-  color: var(--pi-text-muted);
-  font-size: 10px;
-  margin-bottom: 15px;
-  line-height: 1.45;
-  letter-spacing: 0.25px;
-}
-
-/* =========================
-  🎛️ OPERATIONAL FILTERS
-========================= */
-.pi-filter-heading {
-  margin: 3px 0 8px 2px;
-  color: var(--pi-text-secondary);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1px;
-}
-
-.pi-filter-note {
-  display: flex;
-  align-items: center;
-  min-height: 68px;
-  padding: 10px 13px;
-  color: var(--pi-text-muted);
-  background: rgba(14, 34, 58, 0.62);
-  border: 3px solid var(--pi-border);
-  border-radius: var(--pi-radius-sm);
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-/* =========================
-  🎛️ STREAMLIT INPUTS
-========================= */
 [data-baseweb="select"] > div,
 [data-baseweb="input"] > div {
+  min-height: 38px;
   background-color: var(--pi-bg-surface);
-  border-color: var(--pi-border);
+  border: 2px solid var(--pi-border);
   border-radius: var(--pi-radius-sm);
 }
 
@@ -330,16 +211,11 @@ section[data-testid="stSidebar"] > div {
   background-color: var(--pi-bg-card);
 }
 
-[data-testid="stMultiSelect"] span,
-[data-testid="stSelectbox"] span {
+[data-testid="stSelectbox"] span,
+[data-testid="stMultiSelect"] span {
   color: var(--pi-text-primary);
-}
-
-[data-testid="stMultiSelect"] label,
-[data-testid="stSelectbox"] label {
-  color: var(--pi-text-secondary);
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 [data-testid="stCheckbox"] label {
@@ -347,9 +223,281 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  🖱️ BUTTONS
+  🧭 SIDEBAR — Estrutura
 ========================= */
-.stButton > button {
+section[data-testid="stSidebar"] {
+  width: var(--pi-sidebar-width) !important;
+  min-width: var(--pi-sidebar-width) !important;
+  background: linear-gradient(180deg, #041326 0%, #071B32 62%, #061426 100%);
+  border-right: 2px solid var(--pi-border);
+}
+
+section[data-testid="stSidebar"] > div {
+  width: var(--pi-sidebar-width) !important;
+  background: transparent;
+}
+
+[data-testid="stSidebarContent"] {
+  padding: 0;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+[data-testid="stSidebarContent"]::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
+
+[data-testid="stSidebarUserContent"] {
+  padding: 0;
+}
+
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+[data-testid="stSidebarUserContent"]
+  [data-testid="stElementContainer"]:has(.pi-sidebar-footer) {
+  margin-top: 10px;
+}
+
+/* =========================
+  🏷 SIDEBAR — Marca
+========================= */
+.pi-sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px var(--pi-sidebar-pad);
+  margin-bottom: 8px;
+  text-align: left;
+  border-bottom: 2px solid var(--pi-border);
+}
+
+.pi-sidebar-logo {
+  display: block;
+  width: 130px;
+  max-width: none;
+  height: auto;
+  margin-top: -72px;
+  margin-bottom: 5px;
+  margin-left: -10px;
+}
+
+.pi-sidebar-title {
+  color: var(--pi-text-primary);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.45px;
+  line-height: 1.25;
+}
+
+.pi-sidebar-caption {
+  margin-top: 6px;
+  color: var(--pi-text-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: 0.25px;
+}
+
+/* =========================
+  🧭 SIDEBAR — Menu
+========================= */
+[data-testid="stSidebar"] .stButton {
+  width: 100%;
+  padding-right: 10px;
+  box-sizing: border-box;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 14px 5px var(--pi-sidebar-pad);
+  border-radius: 0 var(--pi-radius-sm) var(--pi-radius-sm) 0;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-testid="stSidebar"] .stButton > button > div,
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 14px 5px var(--pi-sidebar-pad);
+  border-radius: 0 var(--pi-radius-sm) var(--pi-radius-sm) 0;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-testid="stSidebar"] .stButton > button p {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+[data-testid="stSidebar"] .stButton > button span[data-testid="stIconMaterial"],
+[data-testid="stSidebar"] .stButton > button .material-symbols-rounded,
+[data-testid="stSidebar"] .stButton > button svg {
+  flex: 0 0 24px;
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 24px !important;
+  line-height: 1;
+}
+
+[data-testid="stSidebar"] .stButton > button:focus,
+[data-testid="stSidebar"] .stButton > button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="secondary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
+  color: var(--pi-text-secondary);
+  background: transparent;
+  border: 2px solid transparent;
+  border-left: none;
+  box-shadow: none;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover,
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
+  color: var(--pi-text-primary);
+  background: rgba(8, 125, 235, 0.13);
+  border-color: var(--pi-border-active);
+  border-left: none;
+  transform: none;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"] {
+  color: #FFFFFF;
+  background: linear-gradient(100deg, var(--pi-blue) 0%, var(--pi-blue-dark) 100%);
+  border: 2px solid var(--pi-blue-light);
+  border-left: none;
+  box-shadow: var(--pi-glow-blue);
+  font-weight: 800;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover,
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"]:hover {
+  color: #FFFFFF;
+  background: linear-gradient(100deg, var(--pi-blue-light) 0%, var(--pi-blue) 100%);
+  border-color: var(--pi-cyan);
+  border-left: none;
+  transform: none;
+}
+
+/* =========================
+  🧰 SIDEBAR — Rodapé
+========================= */
+.pi-sidebar-footer {
+  padding: 10px 14px 0;
+  border-top: 2px solid var(--pi-border);
+}
+
+.pi-sidebar-tech {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  background: rgba(8, 125, 235, 0.075);
+  border: 2px solid var(--pi-border);
+  border-radius: var(--pi-radius-md);
+}
+
+.pi-sidebar-python {
+  display: block;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.pi-sidebar-tech-content {
+  min-width: 0;
+}
+
+.pi-sidebar-tech-content strong {
+  display: block;
+  color: var(--pi-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pi-sidebar-tech-content span {
+  display: block;
+  margin-top: 2px;
+  color: var(--pi-text-muted);
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+.pi-sidebar-slogan {
+  margin: 8px 2px;
+  color: var(--pi-text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.pi-sidebar-slogan strong {
+  color: var(--pi-gold);
+  font-weight: 850;
+}
+
+.pi-sidebar-image-wrap {
+  position: relative;
+  width: calc(100% + 28px);
+  height: 178px;
+  margin: 6px -14px 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.pi-sidebar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%, #000 34%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%,rgba(0, 0, 0, 0.35) 14%, #000 34%, #000 100%);
+}
+
+.pi-sidebar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* =========================
+  🖱 BUTTONS — Área principal
+========================= */
+[data-testid="stMainBlockContainer"] .stButton > button {
   color: #FFFFFF;
   background: linear-gradient(135deg, var(--pi-blue), var(--pi-blue-dark));
   border: 2px solid var(--pi-border-active);
@@ -358,7 +506,7 @@ section[data-testid="stSidebar"] > div {
   transition: all 0.22s ease;
 }
 
-.stButton > button:hover {
+[data-testid="stMainBlockContainer"] .stButton > button:hover {
   color: #FFFFFF;
   background: linear-gradient(135deg, var(--pi-blue-light), var(--pi-blue));
   border-color: var(--pi-cyan);
@@ -367,7 +515,7 @@ section[data-testid="stSidebar"] > div {
 }
 
 /* =========================
-  🃏 NATIVE CARDS
+  🃏 CARDS
 ========================= */
 [data-testid="stVerticalBlockBorderWrapper"] {
   padding: 9px 8px;
@@ -377,8 +525,22 @@ section[data-testid="stSidebar"] > div {
   box-shadow: var(--pi-shadow-card);
 }
 
+.pi-card-sub {
+  margin-bottom: 10px;
+  color: var(--pi-text-secondary);
+  font-size: 11px;
+}
+
+.pi-big-number {
+  margin: 12px 0;
+  color: var(--pi-text-primary);
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
 /* =========================
-  📊 KPI GRID
+  📊 KPI
 ========================= */
 .pi-kpi-grid {
   display: grid;
@@ -435,7 +597,9 @@ section[data-testid="stSidebar"] > div {
 .pi-kpi-icon-orange { background: rgba(255, 133, 0, 0.15); }
 .pi-kpi-icon-purple { background: rgba(138, 72, 245, 0.15); }
 
-.pi-kpi-copy { min-width: 0; }
+.pi-kpi-copy {
+  min-width: 0;
+}
 
 .pi-kpi-label {
   color: var(--pi-text-secondary);
@@ -456,6 +620,44 @@ section[data-testid="stSidebar"] > div {
   margin-top: 4px;
   color: var(--pi-text-muted);
   font-size: 10px;
+}
+
+/* =========================
+  ⏳ AGING
+========================= */
+.pi-aging-row {
+  margin-bottom: 13px;
+}
+
+.pi-aging-row:last-child {
+  margin-bottom: 0;
+}
+
+.pi-aging-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--pi-text-secondary);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.pi-aging-head strong {
+  color: var(--pi-text-primary);
+  font-weight: 800;
+}
+
+.pi-aging-track {
+  height: 7px;
+  overflow: hidden;
+  background: rgba(65, 139, 207, 0.18);
+  border-radius: 20px;
+}
+
+.pi-aging-fill {
+  height: 100%;
+  border-radius: 20px;
 }
 
 /* =========================
@@ -486,25 +688,6 @@ section[data-testid="stSidebar"] > div {
   border-radius: var(--pi-radius-md);
 }
 
-.pi-big-number {
-  margin: 12px 0;
-  color: var(--pi-text-primary);
-  font-size: clamp(22px, 2vw, 29px);
-  font-weight: 900;
-  overflow-wrap: anywhere;
-}
-
-.pi-card-sub {
-  margin-bottom: 10px;
-  color: var(--pi-text-secondary);
-  font-size: 11px;
-}
-
-/* =========================
-  ➖ DIVIDERS
-========================= */
-hr { border-color: var(--pi-border) !important; }
-
 /* =========================
   📜 SCROLLBAR
 ========================= */
@@ -513,130 +696,26 @@ hr { border-color: var(--pi-border) !important; }
 ::-webkit-scrollbar-thumb { background: #244665; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--pi-blue); }
 
-
-/* =========================
-  🧰 SIDEBAR FOOTER 
-========================= */
-.pi-sidebar-footer {
-  padding-top: 13px;
-  border-top: 2px solid var(--pi-border);
-}
-
-.pi-sidebar-tech {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  background: rgba(8, 125, 235, 0.075);
-  border: 2px solid var(--pi-border);
-  border-radius: var(--pi-radius-md);
-}
-
-.pi-sidebar-python {
-  display: block;
-  align-items: center;
-  justify-content: center;
-  width: 70px;
-  height: 70px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.pi-sidebar-tech-content {
-  min-width: 0;
-}
-
-.pi-sidebar-tech-content strong {
-  display: block;
-  color: var(--pi-text-secondary);
-  font-size: 9px;
-  letter-spacing: 0.8px;
-}
-
-.pi-sidebar-tech-content span {
-  display: block;
-  margin-top: 3px;
-  color: var(--pi-text-muted);
-  font-size: 9px;
-  line-height: 1.5;
-}
-
-.pi-sidebar-slogan {
-  margin: 13px 2px 12px;
-  color: var(--pi-text-secondary);
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1.45;
-}
-
-.pi-sidebar-slogan strong {
-  color: var(--pi-gold);
-  font-weight: 850;
-  margin-bottom: 20px;
-}
-
-/* =========================
-  🖼️ SIDEBAR IMAGE
-========================= */
-.pi-sidebar-image-wrap {
-  position: relative;
-  width: calc(100% + 1.56rem);
-  height: 142px;
-  margin: 0 -0.78rem -0.6rem;
-  overflow: hidden;
-  background: var(--pi-bg-secondary);
-}
-
-.pi-sidebar-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin-bottom: -200px;
-  object-fit: cover;
-  object-position: center 56%;
-  opacity: 0.88;
-}
-
-.pi-sidebar-image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(4, 19, 38, 0.05), rgba(4, 19, 38, 0.52));
-  pointer-events: none;
-}
-
-.pi-sidebar-image-wrap::before {
-  position: absolute;
-  z-index: 2;
-  top: -32px;
-  left: -18%;
-  width: 136%;
-  height: 82px;
-  border-bottom: 2px solid var(--pi-orange);
-  border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(255, 133, 0, 0.25);
-  content: "";
-  transform: rotate(-7deg);
-  pointer-events: none;
-}
-
 /* =========================
   📱 RESPONSIVENESS
 ========================= */
 @media (max-width: 1250px) {
   .pi-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pi-header-title { font-size: 17px; }
+  .pi-header-subtitle { font-size: 10px; }
 }
 
 @media (max-width: 900px) {
-  .pi-header { align-items: flex-start; flex-direction: column; }
-  .pi-header-title { font-size: 19px; }
-  .pi-filter-note { min-height: 48px; }
+  .pi-header-title { font-size: 16px; white-space: normal; }
+  .pi-header-subtitle { white-space: normal; }
+  .pi-header-updated { text-align: left; }
 }
 
 @media (max-width: 600px) {
-  [data-testid="stMainBlockContainer"] { padding: 1rem 0.8rem 1.5rem; }
+  [data-testid="stMainBlockContainer"] { padding: 0.8rem 0.8rem 1.5rem; }
   .pi-kpi-grid { grid-template-columns: 1fr; }
-  .pi-header { padding: 15px; }
-  .pi-header-icon { width: 36px; height: 36px; font-size: 29px; }
-  .pi-header-title { font-size: 17px; }
+  .pi-header-icon { flex-basis: 36px; width: 36px; height: 36px; }
+  .pi-header-icon svg { width: 34px; height: 34px; }
+  .pi-header-title { font-size: 15px; }
   .pi-system-status { font-size: 9px; }
 }

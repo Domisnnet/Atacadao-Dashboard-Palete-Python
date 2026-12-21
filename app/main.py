@@ -66,7 +66,7 @@ paginas = {
   "Aging de Pendências": aging.render,
   "Financeiro": finance.render,
   "Acuracidade": accuracy.render,
-  "Auditoria": audit.render,
+  "Auditoria": audit.render
 }
 
 if df_filtrado.empty: st.info(
