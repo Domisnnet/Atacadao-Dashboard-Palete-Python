@@ -33,8 +33,7 @@ def _filtrar_dataframe(df, filtros: dict):
 
 
 # 🎨 STYLES — Carregamento da identidade visual
-try:
-  _carregar_css(BASE_DIR / "assets" / "styles" / "dashboard.css")
+try: _carregar_css(BASE_DIR / "assets" / "styles" / "dashboard.css")
 
 except OSError as erro: 
   st.error(f"Não foi possível carregar o estilo do dashboard: {erro}")
