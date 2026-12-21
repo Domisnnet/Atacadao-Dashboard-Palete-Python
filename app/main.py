@@ -49,12 +49,11 @@ except (OSError, ValueError, pd.errors.ParserError) as erro:
 # 🧭 SIDEBAR — Navegação institucional
 menu = render_sidebar()
 
-# 🏢 HEADER — Data real de modificação do arquivo de dados
-atualizacao = datetime.fromtimestamp(CAMINHO_CSV.stat().st_mtime).strftime("%d/%m/%Y às %H:%M")
-render_header(data_atualizacao=atualizacao, status="SISTEMA OPERACIONAL")
-
-# 🎛️ FILTERS — Seleções operacionais fora da navegação lateral
-filtros = render_operational_filters(df)
+# 🏢 HEADER — Cabeçalho da Página
+atualizacao = datetime.fromtimestamp(
+  CAMINHO_CSV.stat().st_mtime
+).strftime("%d/%m/%Y %H:%M")
+filtros = render_header(df, data_atualizacao=atualizacao)
 df_filtrado = _filtrar_dataframe(df, filtros)
 
 # 🧭 ROUTER — Encaminhamento para a página selecionada
