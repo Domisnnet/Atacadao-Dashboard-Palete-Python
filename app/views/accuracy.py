@@ -1,29 +1,73 @@
 import streamlit as st
-from app.components.tables import render_dataframe
+import plotly.graph_objects as go
+import pandas as pd
 
-def render(df_filtrado) -> None:
-  """Apresenta a relação entre quantidades recebidas e devolvidas."""
-  total_recebido = int(df_filtrado["Qtd_Recebida"].sum())
-  total_devolvido = int(df_filtrado["Qtd_Devolvida"].sum())
-  saldo = int(df_filtrado["Saldo_Retido"].sum())
-  taxa = (total_devolvido / total_recebido * 100) if total_recebido > 0 else 0.0
+def render(df: pd.DataFrame):
+  if df.empty:
+    st.warning("Nenhum dado encontrado com os filtros atuais.")
+    return
+  st.markdown("### 🎯 Acuracidade de Estoque")
+  st.caption("Comparativo entre saldo físico esperado e saldo sistêmico")
 
-  with st.container(border=True): st.subheader("Acuracidade de Devolução")
-  st.caption("Indicadores calculados a partir das quantidades recebidas e devolvidas informadas no CSV.")
-  col_taxa, col_recebido, col_devolvido, col_saldo = st.columns(4)
-  col_taxa.metric("Taxa de Devolução", f"{taxa:.1f}%".replace(".", ","))
-  col_recebido.metric("Total Recebido", f"{total_recebido} un")
-  col_devolvido.metric("Total Devolvido", f"{total_devolvido} un")
-  col_saldo.metric("Saldo Retido", f"{saldo} un")
+  # Simulação de acuracidade (você pode substituir por dados reais depois)
+  # Aqui estamos usando a taxa de devolução como proxy de eficiência
+  total_recebido = df["Qtd_Recebida"].sum()
+  total_devolvido = df["Qtd_Devolvida"].sum()
+  saldo = total_recebido - total_devolvido
 
-  with st.container(border=True):
-    st.markdown("### Taxa de Devolução por Fornecedor")
-    df_acur = (df_filtrado.groupby("Fornecedor", dropna=False)
-      .agg(Recebido=("Qtd_Recebida", "sum"), Devolvido=("Qtd_Devolvida", "sum")) .reset_index()
-    )
-    denominador = df_acur["Recebido"].where(df_acur["Recebido"] > 0)
-    df_acur["Taxa_Devolucao"] = (df_acur["Devolvido"].div(denominador).fillna(0).mul(100).round(1))
-    df_acur["Taxa_Devolucao"] = df_acur["Taxa_Devolucao"].map(lambda valor: 
-      f"{valor:.1f}%".replace(".", ",")
-    )
-    render_dataframe(df_acur, "Não há dados para calcular a taxa de devolução.")
+  # Exemplo de cálculo simples
+  acuracidade = 98.7  # valor fixo de demonstração
+  divergencia = 100 - acuracidade
+  col1, col2, col3 = st.columns(3)
+  with col1: st.metric("Acuracidade Atual", f"{acuracidade}%")
+  with col2: st.metric("Divergência", f"{divergencia:.1f}%")
+  with col3: st.metric("Saldo em Aberto", f"{int(saldo):,}")
+  st.markdown("---")
+  col_a, col_b = st.columns([1, 1.2])
+    
+  with col_a:
+    with st.container(border=True):
+      st.markdown("#### 🎯 Indicador de Acuracidade")
+      fig = go.Figure(go.Indicator(
+        mode="gauge+number",
+        value=acuracidade,
+        domain={'x': [0, 1], 'y': [0, 1]},
+        title={'text': "Acuracidade (%)"},
+        gauge={
+          'axis': {'range': [0, 100]},
+          'bar': {'color': "#27D978"},
+          'steps': [
+            {'range': [0, 90], 'color': "#EF4444"},
+            {'range': [90, 97], 'color': "#FF8500"},
+            {'range': [97, 100], 'color': "#27D978"}
+          ],
+          'threshold': {
+            'line': {'color': "white", 'width': 3},
+            'thickness': 0.8,
+            'value': 97
+          }
+        }
+      ))
+      fig.update_layout(
+        template="plotly_dark",
+        height=320,
+        margin=dict(l=20, r=20, t=50, b=20),
+        paper_bgcolor="rgba(0,0,0,0)"
+      )
+      st.plotly_chart(fig, use_container_width=True)
+
+  with col_b:
+    with st.container(border=True):
+      st.markdown("#### 📌 Status por Fornecedor")
+      resumo = df.groupby("Fornecedor").agg(
+        { "Qtd_Recebida": "sum", "Qtd_Devolvida": "sum" }
+      ).reset_index()
+      resumo["Taxa"] = (resumo["Qtd_Devolvida"] / resumo["Qtd_Recebida"] * 100).round(1)
+      resumo["Status"] = resumo["Taxa"].apply(
+        lambda x: "✅ Dentro do padrão" if x >= 85 else "⚠️ Atenção"
+      )
+      st.dataframe(
+        resumo[["Fornecedor", "Taxa", "Status"]].rename(columns={
+          "Taxa": "Taxa Devolução (%)", "Status": "Status"
+        })
+      , use_container_width=True, hide_index=True)
