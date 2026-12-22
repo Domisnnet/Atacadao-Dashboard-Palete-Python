@@ -1,52 +1,65 @@
 import pandas as pd
 import streamlit as st
 
-# 🎨 STATUS — Estilos semânticos para o rastreamento
-CORES_STATUS = {
-  "Pendente": "color: #EF7373; font-weight: 700;",
-  "Parcial": "color: #F5B942; font-weight: 700;",
-  "Devolvido": "color: #27D978; font-weight: 700;",
-  "Divergência": "color: #FF8500; font-weight: 800;",
-  "Quantidade inválida": "color: #EF4444; font-weight: 800;"
+# 🎨 STATUS — Classe da pílula por status de devolução
+CLASSES_STATUS = {
+  "Pendente": "pi-status-pendente",
+  "Parcial": "pi-status-parcial",
+  "Devolvido": "pi-status-devolvido",
+  "Divergência": "pi-status-divergencia",
+  "Quantidade inválida": "pi-status-divergencia"
 }
 
+def _texto(valor: object, padrao: str = "Não informado") -> str:
+  """Texto seguro para exibição, sem NaN vazando para a tela."""
+  if valor is None or (isinstance(valor, float) and pd.isna(valor)):
+    return padrao
+  texto = str(valor).strip()
+  return texto if texto else padrao
 
-def colorir_status(valor: object) -> str:
-  status = str(valor)
-  return CORES_STATUS.get(status, "")
-
-def render_tabela_rastreamento(df_filtrado) -> None:
+def render_tabela_rastreamento(df_filtrado, limite: int = 8) -> None:
   """Apresenta a relação de notas fiscais e seus saldos de paletes."""
-  st.subheader("Status de Rastreamento")
-  colunas = [
-    "NF_Entrada", "Fornecedor", "Tipo_Palete", "Saldo_Retido", "Status_Devolucao"
-  ]
-  if df_filtrado.empty: st.info("Nenhum registro encontrado para os filtros selecionados.")
-  return
+  if df_filtrado.empty:
+    st.info("Nenhum registro encontrado para os filtros selecionados.")
+    return
 
-  df_exibicao = df_filtrado[colunas].copy()
-  df_exibicao["NF_Entrada"] = df_exibicao["NF_Entrada"].fillna("—").astype(str)
-  df_exibicao["Fornecedor"] = df_exibicao["Fornecedor"].fillna("Não informado").astype(str)
-  df_exibicao["Tipo_Palete"] = df_exibicao["Tipo_Palete"].fillna("Não informado").astype(str)
-  df_exibicao["Saldo_Retido"] = df_exibicao["Saldo_Retido"].map(lambda valor: f"{int(valor)} un")
-  styled_df = df_exibicao.style.map(colorir_status, subset=["Status_Devolucao"])
-
-  # 📋 TABLE — Colunas apresentadas em linguagem operacional
-  st.dataframe(
-    styled_df,
-    width="stretch",
-    hide_index=True,
-    column_config={
-      "NF_Entrada": st.column_config.TextColumn("NF de Entrada", width="small"),
-      "Fornecedor": st.column_config.TextColumn("Fornecedor", width="medium"),
-      "Tipo_Palete": st.column_config.TextColumn("Tipo de Palete", width="small"),
-      "Saldo_Retido": st.column_config.TextColumn("Saldo Retido", width="small"),
-      "Status_Devolucao": st.column_config.TextColumn("Status da Devolução", width="medium")
-    }
+  df_exibicao = (
+    df_filtrado.sort_values("Saldo_Retido", ascending=False)
+    .head(limite)
+    .copy()
   )
+  pendencias = int((df_filtrado["Saldo_Retido"] > 0).sum())
+
+  tabela_html = ""
+  tabela_html += '<div class="pi-table-head">'
+  tabela_html += '<span class="pi-table-head-title">Status de Rastreamento</span>'
+  if pendencias:
+    tabela_html += '<span class="pi-pendencias-badge">⚠ '
+    tabela_html += str(pendencias) + " Pendências em Destaque</span>"
+  tabela_html += "</div>"
+
+  tabela_html += '<table class="pi-table"><thead><tr>'
+  tabela_html += "<th>NF de Entrada</th><th>Fornecedor</th><th>Tipo de Palete</th>"
+  tabela_html += "<th>Saldo Retido</th><th>Status da Devolução</th>"
+  tabela_html += "</tr></thead><tbody>"
+
+  for _, linha in df_exibicao.iterrows():
+    status = _texto(linha.get("Status_Devolucao"), "—")
+    classe = CLASSES_STATUS.get(status, "pi-status-parcial")
+    tabela_html += "<tr>"
+    tabela_html += "<td>" + _texto(linha.get("NF_Entrada"), "—") + "</td>"
+    tabela_html += "<td>" + _texto(linha.get("Fornecedor")) + "</td>"
+    tabela_html += "<td>" + _texto(linha.get("Tipo_Palete")) + "</td>"
+    tabela_html += "<td><strong>" + str(int(linha.get("Saldo_Retido", 0))) + " un</strong></td>"
+    tabela_html += '<td><span class="pi-status ' + classe + '">' + status + "</span></td>"
+    tabela_html += "</tr>"
+
+  tabela_html += "</tbody></table>"
+  st.markdown(tabela_html, unsafe_allow_html=True)
 
 def render_dataframe(df: pd.DataFrame, mensagem_vazia: str = "Nenhum registro encontrado.") -> None:
   """Renderiza tabelas auxiliares com estado vazio padronizado."""
-  if df.empty: st.info(mensagem_vazia)
-  return
+  if df.empty:
+    st.info(mensagem_vazia)
+    return
   st.dataframe(df, width="stretch", hide_index=True)
