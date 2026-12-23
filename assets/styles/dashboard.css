@@ -133,6 +133,8 @@ h3 { font-size: 1.08rem !important; }
   justify-content: center;
   width: 42px;
   height: 42px;
+  margin-top: -25px;
+  margin-bottom: 5px;
   color: #FFFFFF;
   background: linear-gradient(145deg, #FF9A1F, var(--pi-orange));
   border-radius: 10px;
@@ -140,38 +142,16 @@ h3 { font-size: 1.08rem !important; }
 }
 
 .pi-header-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
 }
 
-.pi-header-updated {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding-left: 16px;
-  color: var(--pi-text-muted);
-  font-size: 10px;
-  text-align: left;
-  white-space: nowrap;
-  border-left: 2px solid var(--pi-border);
-}
-
-.pi-header-updated-icon {
-  font-size: 17px;
-  line-height: 1;
-}
-
-.pi-header-updated-copy span {
-  display: block;
-}
-
-.pi-header-updated strong {
-  color: var(--pi-text-primary);
-  font-size: 12px;
-  font-weight: 800;
+.pi-header-copy {
+  min-width: 0;
 }
 
 .pi-header-title {
+  margin-top: -40px;
   color: var(--pi-text-primary);
   font-size: 19px;
   font-weight: 900;
@@ -181,7 +161,6 @@ h3 { font-size: 1.08rem !important; }
 }
 
 .pi-header-subtitle {
-  margin-top: 3px;
   color: var(--pi-text-secondary);
   font-size: 11.5px;
   font-weight: 550;
@@ -192,9 +171,11 @@ h3 { font-size: 1.08rem !important; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 5px;
   width: 100%;
   padding: 5px 0;
+  margin-top: -40px;
+  margin-bottom: 20px;
   color: var(--pi-green);
   background: rgba(39, 217, 120, 0.085);
   border: 2px solid rgba(39, 217, 120, 0.32);
@@ -207,11 +188,43 @@ h3 { font-size: 1.08rem !important; }
 
 .pi-status-dot {
   flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   background: var(--pi-green);
   border-radius: 50%;
   box-shadow: 0 0 9px var(--pi-green);
+}
+
+.pi-header-updated {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 16px;
+  margin-bottom: 35px;
+  color: var(--pi-text-muted);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  border-left: 2px solid var(--pi-border);
+}
+
+.pi-header-updated-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.pi-header-updated-copy {
+  min-width: 0;
+}
+
+.pi-header-updated-copy span {
+  display: block;
+}
+
+.pi-header-updated strong {
+  color: var(--pi-text-primary);
+  font-size: 14px;
+  font-weight: 800;
 }
 
 /* =========================
@@ -221,51 +234,68 @@ h3 { font-size: 1.08rem !important; }
 .st-key-pi-filter-fornecedor,
 .st-key-pi-filter-tipo {
   position: relative;
+  padding-left: 16px;
+  border-left: 3px solid var(--pi-border);
 }
 
-.st-key-pi-filter-periodo::before,
-.st-key-pi-filter-fornecedor::before,
-.st-key-pi-filter-tipo::before {
+.st-key-pi-filter-periodo [data-testid="stElementContainer"]:has(.pi-filter-label),
+.st-key-pi-filter-fornecedor [data-testid="stElementContainer"]:has(.pi-filter-icon),
+.st-key-pi-filter-tipo [data-testid="stElementContainer"]:has(.pi-filter-icon) {
   position: absolute;
-  top: 50%;
-  left: 11px;
-  z-index: 3;
-  font-size: 14px;
-  line-height: 1;
-  transform: translateY(-50%);
+  inset: 0;
+  height: 0;
   pointer-events: none;
+  z-index: 3;
 }
 
-.st-key-pi-filter-periodo::before { content: "📅"; }
-.st-key-pi-filter-fornecedor::before { content: "⏷"; color: var(--pi-text-secondary); }
-.st-key-pi-filter-tipo::before { content: "▦"; color: var(--pi-text-secondary); }
+.pi-filter-icon {
+  position: absolute;
+  top: 10%;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--pi-text-secondary);
+  transform: translateY(-50%);
+}
 
 .pi-filter-label {
   position: absolute;
-  top: 5px;
-  left: 36px;
-  z-index: 3;
+  top: -10px;
+  left: 56px;
   color: var(--pi-text-muted);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   line-height: 1;
-  pointer-events: none;
+  white-space: nowrap;
+}
+
+.st-key-pi-filter-periodo [data-testid="stSelectbox"],
+.st-key-pi-filter-fornecedor [data-testid="stSelectbox"],
+.st-key-pi-filter-tipo [data-testid="stSelectbox"] {
+  margin-left: 24px;
+}
+
+[data-testid="stSelectbox"] *,
+[data-testid="stMultiSelect"] * {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 [data-baseweb="select"] > div,
 [data-baseweb="input"] > div {
   min-height: 38px;
   padding-right: 2px;
-  padding-left: 26px;
-  background-color: rgba(8, 125, 235, 0.05);
-  border: 2px solid var(--pi-border);
-  border-radius: var(--pi-radius-sm);
+  padding-left: 0;
 }
 
 .st-key-pi-filter-periodo [data-baseweb="select"] > div {
   min-height: 42px;
   align-items: flex-end;
-  padding-bottom: 3px;
+  padding-bottom: 2px;
 }
 
 [data-testid="stSelectbox"] span,
@@ -274,8 +304,6 @@ h3 { font-size: 1.08rem !important; }
   font-size: 11.5px;
   font-weight: 650;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 [data-baseweb="select"] svg {
