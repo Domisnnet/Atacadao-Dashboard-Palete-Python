@@ -63,7 +63,7 @@ body,
 .block-container {
   width: 100%;
   max-width: none !important;
-  padding: 0.7rem 1rem 2.2rem !important;
+  padding: 0.2rem 1rem 2.2rem !important;
   margin: 0 !important;
 }
 
@@ -209,8 +209,14 @@ h3 { font-size: 1.08rem !important; }
 }
 
 .pi-header-updated-icon {
-  font-size: 17px;
-  line-height: 1;
+  display: flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid w;
+  color: var(--pi-text-secondary);
 }
 
 .pi-header-updated-copy {
@@ -600,7 +606,7 @@ section[data-testid="stSidebar"][aria-expanded="false"] {
   🃏 CARDS
 ========================= */
 [data-testid="stVerticalBlockBorderWrapper"] {
-  padding: 12px 14px;
+  padding: 10px 12px;
   background: linear-gradient(180deg, #0B1D33 0%, #091B30 100%);
   border: 2px solid var(--pi-border) !important;
   border-radius: var(--pi-radius-lg) !important;
@@ -612,21 +618,21 @@ section[data-testid="stSidebar"][aria-expanded="false"] {
   align-items: center;
   gap: 8px;
   color: var(--pi-text-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.2px;
   line-height: 1.25;
 }
 
 .pi-card-title-icon {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1;
 }
 
 .pi-card-sub {
-  margin: 3px 0 10px;
+  margin: 2px 0 8px;
   color: var(--pi-text-secondary);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .pi-card-sub-center {
@@ -635,12 +641,128 @@ section[data-testid="stSidebar"][aria-expanded="false"] {
 }
 
 .pi-big-number {
-  margin: 8px 0;
+  margin: 6px 0;
   color: var(--pi-text-primary);
-  font-size: clamp(22px, 2vw, 29px);
+  font-size: clamp(19px, 1.7vw, 24px);
   font-weight: 900;
   line-height: 1.15;
   overflow-wrap: anywhere;
+}
+
+/* =========================
+  📊 KPI
+========================= */
+.pi-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 2px;
+  margin-bottom: 14px;
+}
+
+.pi-kpi-card {
+  position: relative;
+  min-width: 0;
+  padding: 12px 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0B1D33, #091B30);
+  border: 2px solid var(--pi-border);
+  border-radius: var(--pi-radius-lg);
+  box-shadow: var(--pi-shadow-card);
+}
+
+.pi-kpi-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  content: "";
+}
+
+.pi-kpi-blue::before { background: var(--pi-blue-light); }
+.pi-kpi-green::before { background: var(--pi-green); }
+.pi-kpi-orange::before { background: var(--pi-orange); }
+.pi-kpi-purple::before { background: var(--pi-purple); }
+
+.pi-kpi-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pi-kpi-icon {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pi-kpi-icon-blue { background: rgba(25, 167, 255, 0.15); }
+.pi-kpi-icon-green { background: rgba(39, 217, 120, 0.15); }
+.pi-kpi-icon-orange { background: rgba(255, 133, 0, 0.15); }
+.pi-kpi-icon-purple { background: rgba(138, 72, 245, 0.15); }
+
+.pi-kpi-copy {
+  min-width: 0;
+}
+
+.pi-kpi-label {
+  color: var(--pi-text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.pi-kpi-value {
+  margin-top: 2px;
+  color: var(--pi-text-primary);
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 900;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.pi-kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pi-kpi-delta {
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pi-delta-up { color: var(--pi-green); }
+.pi-delta-down { color: var(--pi-red); }
+
+.pi-kpi-spark {
+  display: flex;
+  flex: 0 0 56px;
+  align-items: flex-end;
+  gap: 3px;
+  height: 36px;
+  margin-left: auto;
+  padding-bottom: 2px;
+}
+
+.pi-kpi-spark span {
+  flex: 1;
+  min-height: 4px;
+  border-radius: 2px 2px 0 0;
+  opacity: 0.85;
+}
+
+.pi-kpi-sub {
+  margin-top: 3px;
+  color: var(--pi-text-muted);
+  font-size: 9.5px;
 }
 
 /* =========================
